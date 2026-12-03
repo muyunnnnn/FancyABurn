@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1060" viewBox="0 0 820 1060" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#e9ddec" stroke-width="1"/></pattern>
+    <pattern id="wallpaper" width="104" height="96" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+      <path fill="#e7a8c5" d="M15 12h4v-3h8v3h5v5h4v7h-5v4h-7v3h-4v-3h-6v-4h-4v-7h5z"/>
+      <path fill="#cbb9e8" d="M71 13h3v8h-3zm-3 3h9v3h-9z"/>
+      <path fill="#d2e9dc" d="M32 61h7v-4h12v4h7v5h4v7h-4v4H36v-3h-6v-5h-3v-5h5z"/>
+      <path fill="#f0c1d5" d="M40 64h2v3h-2zm9 0h2v3h-2zm-6 5h5v2h-5z"/>
+      <path fill="#d7c6ef" d="M76 61h6v-3h8v3h6v5h-4v5h-5v4h-4v-4h-5v-5h-3v-5h3z"/>
+      <path fill="#f0d281" d="M19 77h3v9h-3zm-3 3h9v3h-9z"/>
+    </pattern>
+    <linearGradient id="bar" x2="1" y2="1"><stop stop-color="#c6b2e8"/><stop offset="1" stop-color="#e7b8d7"/></linearGradient>
+    <linearGradient id="tube" x2="1"><stop stop-color="#f5b5cb"/><stop offset=".52" stop-color="#fff0f2"/><stop offset="1" stop-color="#cbb8eb"/></linearGradient>
+  </defs>
+  <!-- lavender room backdrop and tiny pixel stars -->
+  <rect width="820" height="1060" fill="#9f8bbd"/>
+  <path fill="#8b79aa" d="M0 770h820v290H0z"/>
+  <g fill="#f7d887">
+    <path d="M62 159h7v22h-7zm-7 7h21v7H55zM743 210h7v21h-7zm-7 7h21v7h-21zM78 809h6v18h-6zm-6 6h18v6H72zM744 760h6v18h-6zm-6 6h18v6h-18z"/>
+  </g>
+  <g fill="#dfc9ed"><path d="M184 104h5v13h-5zm-4 4h13v5h-13zM672 381h5v13h-5zm-4 4h13v5h-13zM120 678h5v13h-5zm-4 4h13v5h-13z"/></g>
+  <!-- stepped pixel-card shadow and frame -->
+  <path fill="#49334f" d="M64 40h700v22h18v888h-18v18H46v-18H28V58h18V40z"/>
+  <path fill="#fff8f1" d="M60 48h696v16h16v876h-16v16H44v-16H28V64h16V48z"/>
+  <rect x="44" y="127" width="728" height="829" fill="url(#wallpaper)" opacity=".3"/>
+  <path fill="url(#bar)" d="M60 48h696v16h16v61H44V64h16z"/>
+  <path fill="#49334f" d="M44 119h728v8H44z"/>
+  <text x="77" y="96" fill="#35233f" font-family="monospace" font-size="23" font-weight="700" letter-spacing="1">吸煙室來訪者</text>
+  <text x="325" y="94" fill="#604e71" font-family="monospace" font-size="13" font-weight="700" letter-spacing="1">ROOM VISITOR · 03</text>
+  <!-- pixel window controls -->
+  <g stroke="#35233f" stroke-width="4">
+    <path fill="#fffaf4" d="M650 67h31v31h-31zM693 67h31v31h-31zM736 67h24v31h-24z"/>
+    <path fill="none" d="M657 87h17M701 75h15v15h-15zM741 74l14 16m0-16-14 16"/>
+  </g>
+
+  <!-- tiny pastel stickers sit in the window margins, away from the content -->
+  <g opacity=".72">
+    <path fill="#f2aec8" d="M44 184h5v-4h10v4h6v6h4v10h-5v5H56v4h-5v-4h-8v-5h-4v-10h5z"/>
+    <path fill="#cbb9e8" d="M741 312h8v-4h10v4h8v7h-5v6h-5v7h-5v-7h-6v-6h-5z"/>
+    <path fill="#f4d27e" d="M50 425h5v14h-5zm-5 5h15v5H45zM751 808h4v12h-4zm-4 4h12v4h-12z"/>
+    <path fill="#d3c1eb" d="M740 570h9v-4h13v4h7v9h-4v11h-7v4h-11v-4h-6v-7h-4v-9h3z"/>
+    <path fill="#d2e9dc" d="M42 747h8v-5h12v5h8v5h5v8h-6v5H49v-4h-8v-6h-4v-5h5z"/>
+    <path fill="#e8aac5" d="M748 693h4v-3h7v3h4v4h3v6h-4v4h-6v3h-4v-3h-5v-4h-3v-6h4z"/>
+    <path fill="#e5b5d4" d="M111 283h4v-3h8v3h5v5h-4v6h-5v4h-4v-4h-5v-5h-3v-5h4z"/>
+    <path fill="#f1d783" d="M680 281h4v12h-4zm-4 4h12v4h-12z"/>
+    <path fill="#d4c1eb" d="M675 712h8v-4h11v4h7v6h-4v6h-5v4h-12v-4h-7v-7h2z"/>
+    <path fill="#f0c0d5" d="M105 857h4v-3h8v3h4v4h3v7h-4v3h-7v4h-4v-4h-5v-4h-3v-6h4z"/>
+  </g>
+  <!-- visitor identity window -->
+  <path fill="#e4c8e7" d="M94 151h620v126H94z"/>
+  <path fill="#fbf1f7" stroke="#49334f" stroke-width="4" d="M82 139h620v126H82z"/>
+  <path fill="#f3dfea" d="M88 145h608v114H88z"/>
+  <path fill="#fff" d="M101 157h108v94H101z"/>
+  <!-- friendly small human avatar with white over-ear headphones -->
+  <g transform="translate(119 159)">
+    <path fill="#51395f" d="M12 22V8h9V1h35v7h11v15h8v57H4V22z"/>
+    <path fill="#d9c6ef" d="M18 26V12h8V6h25v8h12v13h6v46H10V26z"/>
+    <path fill="#fff2df" d="M20 29h39v28H20z"/>
+    <path fill="#51395f" d="M6 27V14h8V7h9v8h-9v20H6zm61-12h-8V7h9v7h8v14h-9z"/>
+    <path fill="#fff" d="M9 18h9v19H9zm49 0h9v19h-9z"/><path fill="#d8d5e3" d="M11 21h4v13h-4zm49 0h4v13h-4z"/>
+    <path fill="#51395f" d="M29 39h5v7h-5zm18 0h5v7h-5z"/>
+    <path fill="#ef92b4" d="M18 54h9v4h-9zm35 0h9v4h-9z"/>
+  </g>
+  <text x="239" y="174" fill="#98799f" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">此刻正在休息</text>
+  <text x="237" y="221" fill="#35233f" font-family="monospace" font-size="33" font-weight="700">小雨</text>
+  <path fill="#d4f0dc" stroke="#49334f" stroke-width="3" d="M521 169h139v43h-139z"/>
+  <text x="539" y="197" fill="#426650" font-family="monospace" font-size="14" font-weight="700">● 在線休息中</text>
+  <!-- tiny heart sticker -->
+  <path fill="#523953" d="M626 229h9v-7h16v7h9v10h7v15h-8v8h-12v7h-9v-7h-11v-8h-8v-15h7z"/>
+  <path fill="#f29cbd" d="M630 231h8v-6h12v6h8v8h6v13h-7v7h-10v6h-7v-6h-9v-7h-6v-13h5z"/>
+  <path fill="#fff" d="M634 229h5v6h-5zm12-4h5v5h-5z"/>
+
+  <!-- main cute pixel window with generous breathing room -->
+  <path fill="#d7c3e6" d="M94 314h620v394H94z"/>
+  <path fill="#fffdf8" stroke="#49334f" stroke-width="4" d="M82 302h620v394H82z"/>
+  <path fill="url(#paper)" d="M89 309h606v380H89z"/>
+  <path fill="#f1e4f2" d="M91 310h602v43H91z"/>
+  <text x="108" y="338" fill="#5c4867" font-family="monospace" font-size="17" font-weight="700" letter-spacing="1">她正在看的煙</text>
+  <text x="568" y="337" fill="#9c83a5" font-family="monospace" font-size="12" font-weight="700">LITTLE CREATION</text>
+  <g transform="translate(625 383)">
+    <path fill="#51395f" d="M10 0h31v7h14v15h8v29h-9v14H39v8H19v-8H7V51H0V20h7V7h3z"/>
+    <path fill="#cdb9ee" d="M14 7h24v8h11v12h7v22h-8v11H37v7H21v-7H11V49H5V24h8V13h1z"/>
+    <path fill="#fffaf4" d="M35 13h9v9h-7v8h-8v8h-8v9h-8v-8h8v-8h8v-9h7z"/>
+    <path fill="#f4d27e" d="M68 3h5v14h-5zm-5 5h15v5H63z"/>
+  </g>
+  <!-- soft pixel smoke curls, intentionally high above the tip -->
+  <g fill="#c9b8df" opacity=".9">
+    <path d="M592 443h10v-9h10v-8h-10v5h-9v8h-8v9h-7v8h10v-6h4z"/>
+    <path d="M630 451h8v-7h9v-8h-8v5h-8v7h-7v8h-7v7h9v-5h4z"/>
+  </g>
+  <path fill="#f6d680" d="M585 401h6v17h-6zm-5 6h16v5h-16zM204 485h5v14h-5zm-5 5h15v5h-15z"/>
+  <path fill="#eaa7c7" d="M611 485h5v14h-5zm-5 5h15v5h-15z"/>
+  <!-- pixel shadow and cigarette, with clear filter and bright aligned ember tip -->
+  <path fill="#aaa0c0" d="M162 557h472v15h-16v9H177v-9h-15z"/>
+  <path fill="#d7c5e4" d="M171 565h453v8H180z"/>
+  <path fill="#49334f" d="M158 504h38v-8h66v8h345v8h15v48h-15v8H262v-8h-66v-8h-38z"/>
+  <path fill="#e9b68d" d="M166 512h91v47h-91z"/>
+  <path fill="#fff0d8" d="M173 517h75v7h-75zm0 14h75v6h-75z"/>
+  <path fill="#b77a69" d="M252 512h12v47h-12z"/>
+  <path fill="url(#tube)" d="M264 512h348v47H264z"/>
+  <path fill="#fff9fa" d="M271 517h331v7H271z"/><path fill="#e69db9" d="M273 552h327v4H273z"/>
+  <path fill="#f5b5ca" d="M612 512h13v47h-13z"/><path fill="#b85a72" d="M625 517h10v37h-10z"/><path fill="#ffe08a" d="M631 523h4v25h-4z"/>
+  <!-- repeating angel wings and tiny stars on the cigarette -->
+  <g fill="#fff9ff" stroke="#80678e" stroke-width="2">
+    <path d="M322 530h11v-6h13v6h7v8h-7v8h-13v-6h-11zM312 531h-7v-6h-7v-5h-8v7h7v7h7v5h8zm42 0h7v-6h7v-5h8v7h-7v7h-7v5h-8z"/>
+    <path d="M440 530h11v-6h13v6h7v8h-7v8h-13v-6h-11zM430 531h-7v-6h-7v-5h-8v7h7v7h7v5h8zm42 0h7v-6h7v-5h8v7h-7v7h-7v5h-8z"/>
+  </g>
+  <path fill="#f4d37b" d="M389 516h5v13h-5zm-4 4h13v5h-13zM545 540h5v12h-5zm-4 4h13v5h-13z"/>
+  <!-- bottom corner decorations keep the cigarette area uncluttered -->
+  <g transform="translate(115 626)">
+    <path fill="#51395f" d="M14 17V9h9V4h18v6h13v9h8v12h-8v7H17v-6h-9v-9h6z"/>
+    <path fill="#cde8df" d="M19 18v-6h9V7h14v6h11v7h8v8h-8v6H20v-5h-8v-7h7z"/>
+    <path fill="#51395f" d="M31 19h3v5h-3zm14 0h3v5h-3zm-8 8h7v3h-7z"/>
+    <path fill="#f08faf" d="M24 26h5v3h-5zm26 0h5v3h-5z"/>
+  </g>
+  <g transform="translate(626 622)">
+    <path fill="#51395f" d="M13 4h11V0h14v5h10v10h-6v9H31v7h-7v7h-7v-8l7-7v-7H13z"/>
+    <path fill="#f3d277" d="M18 6h9V3h9v5h8v7h-5v7h-7v7h-4v-8l6-7v-3H18z"/>
+  </g>
+
+  <!-- compact info chips, easy to translate and build from regular HTML -->
+  <text x="84" y="753" fill="#5c4867" font-family="monospace" font-size="16" font-weight="700" letter-spacing="1">她的煙身小檔案</text>
+  <g font-family="monospace" font-weight="700">
+    <path fill="#fffdf8" stroke="#49334f" stroke-width="3" d="M100 772h184v74H100z"/>
+    <path fill="#f1b9cb" d="M115 788h22v22H115z"/><text x="148" y="806" fill="#8b6c8d" font-size="12">口味</text><text x="115" y="833" fill="#49334f" font-size="16">蜜桃奶霜</text>
+    <path fill="#fffdf8" stroke="#49334f" stroke-width="3" d="M300 772h184v74H300z"/>
+    <path fill="#d5c1ec" d="M315 788h22v22h-22z"/><text x="348" y="806" fill="#8b6c8d" font-size="12">煙身顏色</text><text x="315" y="833" fill="#49334f" font-size="16">薰衣草粉</text>
+    <path fill="#fffdf8" stroke="#49334f" stroke-width="3" d="M500 772h184v74H500z"/>
+    <path fill="#f6d887" d="M515 788h22v22h-22z"/><text x="548" y="806" fill="#8b6c8d" font-size="12">圖案</text><text x="515" y="833" fill="#49334f" font-size="16">天使羽翼</text>
+  </g>
+
+  <!-- return button in a playful pixel desktop style -->
+  <path fill="#e3bbdb" d="M483 882h219v57H483z"/>
+  <path fill="#c9b8eb" stroke="#49334f" stroke-width="4" d="M472 872h219v57H472z"/>
+  <path fill="#49334f" d="M498 895h22v5h-22zm0-5 8-8 4 4-4 4zm0 15 8 8 4-4-4-4z"/>
+  <text x="529" y="908" fill="#49334f" font-family="monospace" font-size="16" font-weight="700">返回吸煙室</text>
+  <path fill="#f3a6c4" d="M119 897h8v-7h14v7h9v8h-7v12h-9v7h-8v-7h-9v-12h-6v-8h8z"/>
+</svg>

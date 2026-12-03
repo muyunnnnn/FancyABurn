@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1040" viewBox="0 0 760 1040" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#fff7f2"/></linearGradient>
+    <linearGradient id="tube" x2="1"><stop stop-color="#f4b9c9"/><stop offset=".48" stop-color="#f9d0dd"/><stop offset="1" stop-color="#c7b4ec"/></linearGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#eadfe9" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="760" height="1040" fill="#fff9f4"/>
+  <rect x="50" y="44" width="670" height="972" rx="24" fill="#c4b1df"/>
+  <rect x="38" y="32" width="670" height="972" rx="24" fill="url(#paper)" stroke="#35233f" stroke-width="8"/>
+  <rect x="42" y="36" width="662" height="118" rx="18" fill="#bca9e2"/>
+  <path d="M43 132H703" stroke="#35233f" stroke-width="8"/>
+  <text x="78" y="101" fill="#35233f" font-family="monospace" font-size="31" font-weight="700" letter-spacing="1">YOUR COLLECTION · 01</text>
+  <g fill="#fffaf7" stroke="#35233f" stroke-width="5">
+    <rect x="590" y="61" width="31" height="31" rx="4"/><rect x="634" y="61" width="31" height="31" rx="4"/><rect x="678" y="61" width="20" height="31" rx="4"/>
+  </g>
+  <path d="M599 82h13M642 69h15v15h-15zM684 69l10 15m0-15-10 15" stroke="#35233f" stroke-width="4"/>
+
+  <rect x="75" y="177" width="596" height="416" rx="20" fill="#e4d5eb"/>
+  <rect x="67" y="169" width="596" height="416" rx="20" fill="#fffdf8" stroke="#493555" stroke-width="5"/>
+  <rect x="72" y="174" width="586" height="406" rx="16" fill="url(#grid)"/>
+  <text x="91" y="208" fill="#88749c" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">PIXEL SMOKE PREVIEW</text>
+
+  <!-- detailed winged heart with a tiny pixel face -->
+  <g transform="translate(108 244)">
+    <path fill="#5b3d69" d="M13 25H3v-9h-9V7h-12v9h8v9h8v9h15zm47 0h10v-9h9V7h12v9h-8v9h-8v9H60z"/>
+    <path fill="#d9c6f0" d="M8 23H1v-8h-8V9h-4v8h7v8h8v7h7zM65 23h7v-8h8V9h4v8h-7v8h-8v7h-7z"/>
+    <path fill="#5b3d69" d="M21 5h13V0h19v5h13v10h7v23h-8v9H53v8H39v-7H27v-8H17v-9h-7V16h11z"/>
+    <path fill="#f3a8c6" d="M23 8h12V4h17v4h12v9h7v17h-7v8H54v8H41v-7H29v-8H20v-8h-6V18h9z"/>
+    <path fill="#ffdce7" d="M26 11h8v8h-8zm13-4h8v7h-8z"/>
+    <path fill="#5b3d69" d="M32 24h4v7h-4zm17 0h4v7h-4zm-9 10h7v3h-7z"/>
+    <path fill="#ef83a8" d="M25 32h6v4h-6zm28 0h6v4h-6z"/>
+    <path fill="#fff4d5" d="M92 0h6v15h-6zm-5 5h16v5H87zM-27 42h5v12h-5zm-4 4h13v4h-13z"/>
+  </g>
+
+  <!-- smiling cloud with dangling pixel hearts -->
+  <g transform="translate(553 239)">
+    <path fill="#5b3d69" d="M14 27V15h9V7h16V0h26v8h15v9h11v17h-8v9H16v-8H7v-8z"/>
+    <path fill="#ffd2df" d="M20 27V17h9V9h15V3h19v8h14v9h10v12h-8v8H20v-7h-8v-6h8z"/>
+    <path fill="#fff1f6" d="M30 12h9v5h-9zm22-4h11v5H52z"/>
+    <path fill="#5b3d69" d="M34 23h4v7h-4zm18 0h4v7h-4zm-10 11h8v3h-8z"/>
+    <path fill="#ef8eae" d="M24 30h7v4h-7zm37 0h7v4h-7z"/>
+    <path d="M31 43v12m35-12v12" stroke="#d78cae" stroke-width="3"/>
+    <path fill="#e98eaf" d="M24 57h7v-4h7v8h-5v7h-5v-5h-4zm36 0h7v-4h7v8h-5v7h-5v-5h-4z"/>
+    <path fill="#fff4d5" d="M107 2h6v14h-6zm-4 5h14v5h-14zM-8 58h5v12h-5zm-4 4H1v4h-13z"/>
+  </g>
+
+  <!-- small bow accent, with pixel highlights -->
+  <g transform="translate(350 241)">
+    <path fill="#5b3d69" d="M4 8h11V1h16l9 12L50 1h16v7h11v18H64v7H50l-10-9-10 9H16v-7H4z"/>
+    <path fill="#cbb8e9" d="M9 11h9V5h10l10 11-1 8-9 8H20v-7h-9zM47 16 58 5h9v6h9v14h-9v7H56l-9-8z"/>
+    <path fill="#f3a8c6" d="M34 15h12v12H34z"/><path fill="#fff4d5" d="M38 17h4v6h-4z"/>
+    <path fill="#f5bfd1" d="M14 13h7v3h-7zm39-1h7v3h-7z"/>
+  </g>
+
+  <!-- smiling ringed planet -->
+  <g transform="translate(109 465)">
+    <path fill="#5b3d69" d="M2 29 12 13l20-9 20 4 14 16-4 21-18 12-24-2L5 44z"/>
+    <path fill="#d9c6f0" d="M9 29 17 16l16-7 16 3 11 13-4 17-15 10-20-2-12-9z"/>
+    <path fill="#f6d28a" d="M-14 37 0 29l15-3 1 7-14 4-12 7zm75-9 17 1 13 5-3 7-13-5-15-1z"/>
+    <path fill="#f3a8c6" d="M5 34 19 29l5 7-14 6-15 2z"/>
+    <path fill="#5b3d69" d="M30 24h4v7h-4zm17 0h4v7h-4zm-9 10h8v3h-8z"/>
+    <path fill="#fff1f6" d="M23 15h9v4h-9zm-2 5h5v4h-5z"/>
+    <path fill="#f5c96f" d="M95 7h6v14h-6zm-4 5h14v5H91zm-84 58h5v12H7zm-4 4h13v4H3z"/>
+  </g>
+
+  <!-- strawberry cupcake with a cherry -->
+  <g transform="translate(558 454)">
+    <path fill="#5b3d69" d="M30 8h11V0h16v8h8v8h10v12h7v14H72v12H23V44H14V30h7V18h9z"/>
+    <path fill="#f3a8c6" d="M34 11h8V4h12v8h8v8h10v10h7v9H67v12H28V39h-9v-9h7V21h8z"/>
+    <path fill="#fff0f5" d="M32 20h10v5H32zm23-7h9v5h-9zM24 30h10v5H24z"/>
+    <path fill="#5b3d69" d="M26 38h45v7H26zm6 8h7v12h-7zm18 0h7v12h-7zm18 0h6v12h-6z"/>
+    <path fill="#e8b7d3" d="M37 43h6v12h-6zm18 0h6v12h-6z"/>
+    <path fill="#ed89aa" d="M43 0h12v8H43z"/><path fill="#5b3d69" d="M48-5h8v8h-8z"/><path fill="#fff4d5" d="M46 1h5v4h-5z"/>
+    <path fill="#ffd45f" d="M0 6h6v14H0zm-4 5h14v5H-4zM88 52h6v13h-6zm-4 4h14v5H84z"/>
+  </g>
+
+  <!-- cigarette cast shadow -->
+  <path fill="#a89ac3" d="M157 401h397v14h-17v9H169v-9h-12z"/>
+  <path fill="#d9c8e8" d="M165 410h390v10H174z"/>
+  <!-- pixel cigarette, filter at left and selected angel-wing motif across the tube -->
+  <path fill="#35233f" d="M154 355h32v-7h62v7h347v7h14v55h-14v8H248v-7h-62v-8h-32z"/>
+  <path fill="#e9b586" d="M162 359h78v56h-78z"/>
+  <path fill="#ffdfb7" d="M169 363h61v9h-61zm0 16h61v7h-61z"/>
+  <path fill="#b77d68" d="M232 359h11v56h-11zM246 359h9v56h-9z"/>
+  <path fill="url(#tube)" d="M255 359h340v56H255z"/>
+  <path fill="#fff6f7" d="M262 363h316v8H262z"/>
+  <path fill="#e59ab6" d="M264 406h312v5H264z"/>
+  <path fill="#f8d5dd" d="M275 376h280v4H275z"/>
+  <!-- ember tip -->
+  <path fill="#f5b7bd" d="M595 363h13v48h-13z"/><path fill="#b85a70" d="M608 367h10v40h-10z"/><path fill="#ffd47b" d="M613 374h5v25h-5z"/>
+  <!-- repeating wings and pixel sparkles on the cigarette -->
+  <g fill="#fff8ff" stroke="#80678e" stroke-width="2">
+    <path d="M309 380h12v-7h12v7h8v8h-8v8h-12v-7h-12zM299 382h-7v-7h-7v-5h-8v7h7v7h7v5h8zm42 0h7v-7h7v-5h8v7h-7v7h-7v5h-8z"/>
+    <path d="M421 380h12v-7h12v7h8v8h-8v8h-12v-7h-12zM411 382h-7v-7h-7v-5h-8v7h7v7h7v5h8zm42 0h7v-7h7v-5h8v7h-7v7h-7v5h-8z"/>
+    <path d="M533 380h12v-7h12v7h8v8h-8v8h-12v-7h-12zM523 382h-7v-7h-7v-5h-8v7h7v7h7v5h8zm42 0h7v-7h7v-5h8v7h-7v7h-7v5h-8z"/>
+  </g>
+  <g fill="#fffaf2"><path d="M378 366h5v13h-5zm-4 4h13v5h-13zM489 395h5v12h-5zm-4 4h13v5h-13z"/></g>
+
+  <text x="78" y="643" fill="#35233f" font-family="monospace" font-size="30" font-weight="700">ANGEL CLOUD</text>
+  <g transform="translate(80 674)">
+    <rect width="42" height="28" rx="7" fill="#d6c7ef" stroke="#35233f" stroke-width="3"/>
+    <text x="8" y="20" fill="#35233f" font-family="monospace" font-size="15" font-weight="700">ID</text>
+    <text x="57" y="21" fill="#66516f" font-family="monospace" font-size="18">Mori</text>
+    <text x="595" y="21" text-anchor="end" fill="#8d779c" font-family="monospace" font-size="15">MADE 14:32</text>
+  </g>
+  <g font-family="monospace" font-size="15" font-weight="700" fill="#493555">
+    <rect x="78" y="735" width="598" height="57" rx="13" fill="#fff" stroke="#493555" stroke-width="3"/>
+    <rect x="93" y="750" width="25" height="25" rx="5" fill="#f2bf9d" stroke="#493555" stroke-width="2"/>
+    <text x="132" y="769">PEACH CREAM</text>
+    <rect x="78" y="809" width="598" height="57" rx="13" fill="#fff" stroke="#493555" stroke-width="3"/>
+    <rect x="93" y="824" width="25" height="25" rx="5" fill="#f2b6cf" stroke="#493555" stroke-width="2"/>
+    <text x="132" y="843">LAVENDER PINK</text>
+    <rect x="78" y="883" width="598" height="57" rx="13" fill="#fff" stroke="#493555" stroke-width="3"/>
+    <rect x="93" y="898" width="25" height="25" rx="5" fill="#d8c7ef" stroke="#493555" stroke-width="2"/>
+    <text x="132" y="917">DREAM PATTERN</text>
+  </g>
+  <g transform="translate(600 955)">
+    <path fill="#4b3657" d="M22 0h25v8h12v14h8v23H55v13H17V50H4V37H0V20h9V8h13z"/>
+    <path fill="#cbb8e9" d="M24 6h21v8h12v12h7v16h-9v12H20V45H9V35H6V23h8V12h10z"/>
+    <path fill="#f6d178" d="M31 18h7v18h-7zm-5 6h17v6H26z"/>
+  </g>
+  <text x="78" y="980" fill="#a489b3" font-family="monospace" font-size="14" letter-spacing="2">A SMALL COLLECTION OF SOFT MOMENTS</text>
+</svg>
