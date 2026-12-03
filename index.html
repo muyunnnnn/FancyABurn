@@ -549,14 +549,30 @@ body.profile-mode .profile-onboard{border:3px solid #37374b;border-radius:18px;o
 body.profile-mode .profile-heading{border-radius:0}
 @media(max-width:680px){body.profile-mode .profile-onboard{border-radius:15px}}
 
-/* Let the room scene use the remaining viewport height beneath its information panel. */
-body.room-mode .shell{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
-body.room-mode main{display:flex;flex:1;min-height:0;overflow:hidden}
-body.room-mode #room.active{display:flex;flex:1;min-height:0;flex-direction:column;overflow:hidden}
-body.room-mode #room .roomgrid{flex:1;min-height:0}
-body.room-mode #room .room{flex:1;min-height:260px;background-size:cover!important}
+/* Stack the live preview above the scrollable controls at every viewport width. */
+body.builder-mode #builder .builder{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(216px,36%) minmax(0,1fr);
+  gap:12px;
+}
+body.builder-mode #builder .preview{grid-row:1}
+body.builder-mode #builder .panel{grid-row:2}
+body.builder-mode #builder .preview .cig-art{min-height:32px;max-height:100px}
+@media(max-height:660px){
+  body.builder-mode{height:auto;overflow-y:auto}
+  body.builder-mode .shell{height:auto;min-height:100dvh;overflow:visible}
+  body.builder-mode #builder .builder{grid-template-rows:216px minmax(310px,55dvh)}
+}
+
+/* Size the room information to its content and scroll shorter viewports. */
+body.room-mode{height:auto;overflow-y:auto}
+body.room-mode .shell{min-height:100dvh;height:auto;display:flex;flex-direction:column;padding-bottom:10px}
+body.room-mode main,body.room-mode #room.active{display:flex;flex:1 0 auto;flex-direction:column;overflow:visible}
+body.room-mode #room .roomgrid{flex:1 0 auto}
+body.room-mode #room .roomstats{flex:none;height:auto;max-height:none}
+body.room-mode #room .room{flex:1 0 260px;min-height:260px;background-size:cover!important}
 body.room-mode #room .disclaimer{flex:none;margin:5px 4px 0}
-@media(max-width:760px){body.room-mode #room .room{min-height:230px}}
+@media(max-width:760px){body.room-mode #room .room{flex-basis:230px;min-height:230px}}
 
 /* Keep the centered ignite control clear of the right-aligned collection button. */
 body.builder-mode .ignite-action-group{width:min(45%,max(120px,calc(100% - 300px)))}
@@ -626,7 +642,14 @@ let pendingPixelLoads=0,pixelLoaderDelay=null,pixelLoaderHide=null,pixelLoaderHa
 function beginTrackedPixelLoad(){pendingPixelLoads++;clearTimeout(pixelLoaderHide);if(pendingPixelLoads===1){pixelLoaderDelay=setTimeout(()=>{pixelLoaderDelay=null;if(pendingPixelLoads<=0)return;let overlay=document.getElementById('pixel-loading');if(!overlay)return;if(overlay.hidden){overlay.hidden=false;overlay.setAttribute('aria-hidden','false');pixelLoaderVisibleAt=performance.now()}clearTimeout(pixelLoaderHardStop);pixelLoaderHardStop=setTimeout(()=>{pendingPixelLoads=0;finishTrackedPixelLoad()},8000)},120)}}
 function finishTrackedPixelLoad(){pendingPixelLoads=Math.max(0,pendingPixelLoads-1);if(pendingPixelLoads)return;clearTimeout(pixelLoaderDelay);pixelLoaderDelay=null;let overlay=document.getElementById('pixel-loading');if(!overlay||overlay.hidden)return;clearTimeout(pixelLoaderHardStop);let remaining=Math.max(0,650-(performance.now()-pixelLoaderVisibleAt));pixelLoaderHide=setTimeout(()=>{if(pendingPixelLoads===0){overlay.hidden=true;overlay.setAttribute('aria-hidden','true')}},remaining)}
 if(document.fonts?.ready){beginTrackedPixelLoad();Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2600))]).then(finishTrackedPixelLoad)}
-beginTrackedPixelLoad();const avatarSpriteSheet=new Image();avatarSpriteSheet.onload=()=>{try{let options=document.getElementById('avatar-options');if(options?.children.length)renderAvatarOptions();else updateProfilePreview();updateHomeProfile();roomParticipants.forEach((person,i)=>drawAvatar(document.getElementById(`room-avatar-${i}`),person.avatar,person.accessory||'none',person.avatarColor||'original'))}finally{finishTrackedPixelLoad()}};avatarSpriteSheet.onerror=finishTrackedPixelLoad;avatarSpriteSheet.src='imagegen/forest-costume-avatars-v5.png';
+function loadProjectSprite(image, filename) {
+  image.onerror = () => {
+    image.onerror = finishTrackedPixelLoad;
+    image.src = filename;
+  };
+  image.src = 'imagegen/' + filename;
+}
+beginTrackedPixelLoad();const avatarSpriteSheet=new Image();avatarSpriteSheet.onload=()=>{try{let options=document.getElementById('avatar-options');if(options?.children.length)renderAvatarOptions();else updateProfilePreview();updateHomeProfile();roomParticipants.forEach((person,i)=>drawAvatar(document.getElementById(`room-avatar-${i}`),person.avatar,person.accessory||'none',person.avatarColor||'original'))}finally{finishTrackedPixelLoad()}};loadProjectSprite(avatarSpriteSheet,'forest-costume-avatars-v5.png');
 const lighterTypes=[{id:'zippo',name:'Zippo 翻蓋',body:'#c4cbd1',edge:'#56616b',accent:'#f4d47c',kind:'flip'},{id:'orb',name:'西太后經典款',body:'#d9a3ad',edge:'#704c65',accent:'#ffe29a',kind:'orb'},{id:'basic',name:'一般打火機',body:'#f08aac',edge:'#714b67',accent:'#ffe49d',kind:'basic'},{id:'windproof',name:'防風打火機',body:'#596173',edge:'#30354a',accent:'#8fe4f2',kind:'wind'}];
 let savedLighter=localStorage.getItem('slowLighter')||'zippo';let selectedLighter=lighterTypes.some(x=>x.id===savedLighter)?savedLighter:'zippo';if(selectedLighter!==savedLighter)localStorage.setItem('slowLighter',selectedLighter);
 let activeProfile=null,selectedAvatar=0,selectedAvatarColor='original',selectedAccessory='wired',roomParticipants=[],activeRoomPersonIndex=null,lastPersonTrigger=null;
@@ -643,7 +666,7 @@ function drawKaomoji(c,text){c.save();c.font='5px DotGothic16, monospace';let ma
 function drawLibraryPattern(canvas,s){if(!canvas)return;let c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.imageSmoothingEnabled=false;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#765a83';if(s.patternType==='kaomoji'){let text=String(s.kaomoji||kaomojiList[0]),size=21;c.font=`${size}px DotGothic16, monospace`;let measured=c.measureText(text).width;if(measured>w-18){size=Math.max(11,size*(w-18)/measured);c.font=`${size}px DotGothic16, monospace`}c.fillText(text,w/2,h/2,w-18);return}let motif=String(s.pattern||patternList[0]).trim();c.font='17px DotGothic16, monospace';let measured=c.measureText(motif).width;if(measured>w-18){let size=Math.max(10,17*(w-18)/measured);c.font=`${size}px DotGothic16, monospace`;measured=c.measureText(motif).width}if(measured<w*.42){let gap=18,step=measured+gap,start=(w%step)/2+measured/2;for(let x=start;x<w;x+=step)c.fillText(motif,x,h/2,step)}else c.fillText(motif,w/2,h/2,w-14)}
 function drawCigarette(canvas,s){if(!canvas)return;let c=canvas.getContext('2d');c.imageSmoothingEnabled=false;c.setTransform(4,0,0,4,0,0);c.clearRect(0,0,80,16);let outline='#704d50';c.fillStyle=outline;c.fillRect(2,3,74,10);c.fillRect(0,5,78,6);c.fillRect(4,2,70,1);c.fillRect(4,13,70,1);c.fillStyle='#fff5e9';c.fillRect(15,4,59,9);let tubeGradient=c.createLinearGradient(16,0,73,0),gradientOn=s.colorMode?s.colorMode==='gradient':(s.color2&&s.color2!==s.color);tubeGradient.addColorStop(0,s.color||'#f2c4bd');tubeGradient.addColorStop(1,gradientOn?(s.color2||s.color||'#b6a6d9'):(s.color||'#f2c4bd'));c.fillStyle=tubeGradient;c.fillRect(16,4,57,8);c.fillStyle='#ffffff';c.fillRect(17,5,54,2);c.fillStyle='#e8a9bd';c.fillRect(20,11,49,1);c.fillStyle='#ffffff';c.fillRect(24,8,40,1);c.fillStyle='#d39a70';c.fillRect(4,4,10,9);c.fillStyle='#f2c99d';c.fillRect(5,5,8,2);c.fillStyle='#b57961';for(let y=5;y<12;y+=3)c.fillRect(6,y,1,1);c.fillStyle='#f3bdb5';[[76,4,2],[75,5,3],[74,6,4],[74,7,4],[74,8,3],[74,9,2],[73,10,2],[73,11,2]].forEach(([x,y,w])=>c.fillRect(x,y,w,1));c.fillStyle='#a74d61';[[77,5,1],[77,6,1],[77,7,1],[76,8,1],[75,9,1]].forEach(([x,y,w])=>c.fillRect(x,y,w,1));c.fillStyle='#ffda82';c.fillRect(76,6,1,1);c.fillRect(75,7,1,2);c.save();c.beginPath();c.rect(17,6,54,6);c.clip();if(s.patternType==='kaomoji')drawKaomoji(c,s.kaomoji||kaomojiList[0]);else drawCigPattern(c,s.pattern||'˚⋆♡⋆˚');c.restore();c.fillStyle='#fff';c.fillRect(2,6,1,1);c.fillRect(9,3,1,1);c.fillRect(67,3,2,1)}
 function updatePreview(){drawCigarette(document.getElementById('preview-cig'),selected);drawCigarette(document.getElementById('ignite-cig'),selected);drawCigarette(document.getElementById('hero-cig'),selected);renderBuilderPreviewDecor()}
-beginTrackedPixelLoad();const westwoodHeartSprite=new Image();westwoodHeartSprite.onload=()=>{try{renderLighters()}finally{finishTrackedPixelLoad()}};westwoodHeartSprite.onerror=finishTrackedPixelLoad;westwoodHeartSprite.src='imagegen/westwood-heart-lighter.png';
+beginTrackedPixelLoad();const westwoodHeartSprite=new Image();westwoodHeartSprite.onload=()=>{try{renderLighters()}finally{finishTrackedPixelLoad()}};loadProjectSprite(westwoodHeartSprite,'westwood-heart-lighter.png');
 function drawLighter(canvas,id,isOpen=false){
   if(!canvas)return;
   let c=canvas.getContext('2d'),d=lighterTypes.find(x=>x.id===id)||lighterTypes[0];
