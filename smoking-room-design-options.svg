@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="880" viewBox="0 0 1560 880" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="bar" x2="1" y2="1"><stop stop-color="#c6b2e8"/><stop offset="1" stop-color="#e7b8d7"/></linearGradient>
+    <linearGradient id="pink" x2="1"><stop stop-color="#f6c5d7"/><stop offset="1" stop-color="#f0a9c7"/></linearGradient>
+    <linearGradient id="violet" x2="1"><stop stop-color="#d8cff0"/><stop offset="1" stop-color="#bca9e2"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7d5f4"/><stop offset=".7" stop-color="#f2cbe2"/><stop offset="1" stop-color="#d8eacb"/></linearGradient>
+    <linearGradient id="space" x2="0" y2="1"><stop stop-color="#242047"/><stop offset="1" stop-color="#704d86"/></linearGradient>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#e8dceb" stroke-width=".8"/></pattern>
+    <pattern id="checker" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h9v9H0zm9 9h9v9H9z" fill="#f5d7e5" opacity=".7"/><path d="M9 0h9v9H9zM0 9h9v9H0z" fill="#d7c9eb" opacity=".55"/></pattern>
+    <g id="pet-mint">
+      <path d="M8 9V4h5V0h5v5h6v4h4v11h-4v5H8v-5H4V9z" fill="#49334f"/>
+      <path d="M10 9V5h3V2h3v5h6v3h3v9h-3v4H10v-4H7v-9z" fill="#a7d9c4"/>
+      <path d="M11 9h10v9H11z" fill="#fff1d9"/><path d="M13 12h2v2h-2zm5 0h2v2h-2z" fill="#49334f"/>
+      <path d="M8 25h16v9H8zM5 28h3v7H5zm19 0h3v7h-3z" fill="#49334f"/><path d="M10 25h12v7H10z" fill="#bca9e2"/>
+      <path d="M10 34h5v3h-5zm7 0h5v3h-5z" fill="#49334f"/>
+    </g>
+    <g id="pet-pink">
+      <path d="M9 8V0h4v7h8V0h4v8l4 4v11h-4v5H7v-5H3V12z" fill="#49334f"/>
+      <path d="M11 8V3h1v6h10V3h1v7l3 3v8h-3v4H9v-4H6v-8z" fill="#f1a9c7"/>
+      <path d="M11 11h10v8H11z" fill="#fff1d9"/><path d="M13 14h2v2h-2zm5 0h2v2h-2z" fill="#49334f"/>
+      <path d="M8 25h16v9H8zM5 28h3v7H5zm19 0h3v7h-3z" fill="#49334f"/><path d="M10 25h12v7H10z" fill="#f5c5d7"/>
+      <path d="M10 34h5v3h-5zm7 0h5v3h-5z" fill="#49334f"/>
+    </g>
+    <g id="pet-violet">
+      <path d="M8 8V2h4v5h12V2h4v6l3 4v10h-4v5H7v-5H3V12z" fill="#49334f"/>
+      <path d="M10 8V4h1v6h14V4h1v5l2 4v8h-3v4H9v-4H6v-8z" fill="#c7b6e8"/>
+      <path d="M11 11h10v8H11z" fill="#fff1d9"/><path d="M13 14h2v2h-2zm5 0h2v2h-2z" fill="#49334f"/>
+      <path d="M8 25h16v9H8zM5 28h3v7H5zm19 0h3v7h-3z" fill="#49334f"/><path d="M10 25h12v7H10z" fill="#9d88c1"/>
+      <path d="M10 34h5v3h-5zm7 0h5v3h-5z" fill="#49334f"/>
+    </g>
+    <g id="cigarette">
+      <path d="M4 9h10V5h7V2h90v3h7v17h-7v3H21v-3h-7v-3H4z" fill="#49334f"/>
+      <path d="M8 9h9V6h7V4h84v3h6v13h-6v3H22v-3h-5v-3H8z" fill="#f1b5ca"/>
+      <path d="M8 9h9V6h7V4h84v3h6v13h-6v3H22v-3h-5v-3H8z" fill="url(#grid)" opacity=".5"/>
+      <path d="M8 9h17v14H8z" fill="#f2bd91" stroke="#49334f" stroke-width="2"/><path d="M25 6h4v17h-4z" fill="#fff6ee" stroke="#49334f" stroke-width="2"/>
+      <path d="M42 10h8v-3h8v3h6v7h-6v4h-8v-4h-8zM72 10h8v-3h8v3h6v7h-6v4h-8v-4h-8z" fill="#fff1f8" stroke="#49334f" stroke-width="1.5"/>
+      <path d="M115 8h4v15h-4z" fill="#fff6ee" stroke="#49334f" stroke-width="2"/><path d="M117 4v-7h4v-5h5v6h-4v7z" fill="#f9cf76" stroke="#49334f" stroke-width="1.5"/>
+      <path d="M124 -9h4v-6h4v-5h4v5h-4v7h-4v7h-4z" fill="#fff" opacity=".8"/>
+    </g>
+    <g id="stars">
+      <path d="M8 0v6H2v4h6v6h4v-6h6V6h-6V0z" fill="#fff1b4" stroke="#49334f" stroke-width="1.5"/>
+      <rect x="28" y="10" width="4" height="4" fill="#fff"/><rect x="37" y="0" width="3" height="3" fill="#f4bed6"/><rect x="1" y="24" width="3" height="3" fill="#fff"/>
+    </g>
+    <g id="cloud">
+      <path d="M4 18V9h5V4h10V0h15v5h7v7h5v9H4z" fill="#49334f"/><path d="M8 17v-7h5V6h8V3h11v5h6v5h4v5z" fill="#fff0f5"/>
+    </g>
+  </defs>
+  <rect width="1560" height="880" fill="#f4edf7"/>
+  <text x="780" y="38" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="23" font-weight="700" letter-spacing="2">THREE ACHIEVABLE ROOM DIRECTIONS</text>
+
+  <!-- 01: forest glade -->
+  <g transform="translate(30 72)">
+    <rect x="7" y="8" width="470" height="700" rx="22" fill="#c9b8e0"/>
+    <rect width="470" height="700" rx="22" fill="#fffaf2" stroke="#49334f" stroke-width="6"/>
+    <text x="20" y="36" fill="#49334f" font-family="DotGothic16,monospace" font-size="16" font-weight="700" letter-spacing="1">此刻的吸煙室</text><text x="20" y="53" fill="#88749c" font-family="DotGothic16,monospace" font-size="9" letter-spacing="1">TAKE A BREATH TOGETHER</text>
+    <g transform="translate(0 69)">
+      <rect x="14" y="0" width="442" height="153" rx="17" fill="#e4b8d9"/><rect x="8" y="-6" width="442" height="153" rx="17" fill="#fffdf9" stroke="#49334f" stroke-width="4"/>
+      <path d="M12 8a16 16 0 0 1 16-16h402a16 16 0 0 1 16 16v27H12z" fill="url(#bar)"/><path d="M12 31h434" stroke="#49334f" stroke-width="4"/>
+      <text x="25" y="20" fill="#35233f" font-family="DotGothic16,monospace" font-size="17" font-weight="700">12 位正在休息</text>
+      <rect x="361" y="0" width="77" height="25" rx="8" fill="#fffaf4" stroke="#49334f" stroke-width="2.5"/><text x="399" y="17" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="10">← 回首頁</text>
+      <text x="25" y="58" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">你今日完成 3 輪呼吸引導</text>
+      <text x="25" y="79" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">今日所有人共同完成 28 次深呼吸</text>
+      <rect x="25" y="94" width="399" height="38" rx="10" fill="url(#pink)" stroke="#49334f" stroke-width="3"/><text x="225" y="119" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="14" font-weight="700">＋ 加入此刻的休息</text>
+    </g>
+    <g transform="translate(14 239)">
+      <rect x="7" y="7" width="442" height="443" rx="19" fill="#cbb8dc"/><rect width="442" height="443" rx="19" fill="url(#sky)" stroke="#49334f" stroke-width="4"/>
+      <path d="M4 4h434v435H4z" fill="url(#grid)" opacity=".35"/>
+      <use href="#cloud" x="23" y="34" transform="scale(.85)"/><use href="#cloud" x="337" y="53" transform="scale(.7)"/>
+      <use href="#stars" x="72" y="37" transform="scale(.7)"/><use href="#stars" x="254" y="68" transform="scale(.55)"/>
+      <path d="M0 317h442v126H0z" fill="#a9d59b"/><path d="M0 340h442v103H0z" fill="#b8dfa9"/>
+      <path d="M0 327h442" stroke="#49334f" stroke-width="4"/>
+      <g fill="#629773" stroke="#49334f" stroke-width="3"><path d="M17 320v-87h13v-28h30v28h13v87z"/><path d="M343 320v-95h13v-32h31v32h13v95z"/><path d="M387 320v-61h9v-20h20v20h9v61z"/></g>
+      <g transform="translate(31 220) scale(.9)"><use href="#pet-mint"/></g><g transform="translate(109 281) scale(.82)"><use href="#pet-pink"/></g><g transform="translate(197 229) scale(.92)"><use href="#pet-violet"/></g><g transform="translate(281 289) scale(.78)"><use href="#pet-mint"/></g><g transform="translate(346 221) scale(.9)"><use href="#pet-pink"/></g>
+      <g fill="#fffaf4" stroke="#49334f" stroke-width="2"><rect x="31" y="260" width="49" height="18" rx="6"/><rect x="109" y="310" width="49" height="18" rx="6"/><rect x="198" y="271" width="49" height="18" rx="6"/><rect x="283" y="330" width="48" height="18" rx="6"/><rect x="349" y="260" width="48" height="18" rx="6"/></g>
+      <g fill="#49334f" font-family="DotGothic16,monospace" font-size="9"><text x="55" y="273" text-anchor="middle">MOMO</text><text x="133" y="323" text-anchor="middle">MORI</text><text x="222" y="284" text-anchor="middle">LUNA</text><text x="307" y="343" text-anchor="middle">PIP</text><text x="373" y="273" text-anchor="middle">MIMI</text></g>
+      <g transform="translate(307 33) scale(.72)"><use href="#cigarette"/></g>
+      <rect x="104" y="386" width="234" height="30" rx="9" fill="#fffaf4" stroke="#49334f" stroke-width="2.5"/><text x="221" y="406" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">點擊小人，看看他的煙款與口味</text>
+    </g>
+    <text x="235" y="674" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="13" font-weight="700">01  森林空地</text>
+  </g>
+
+  <!-- 02: starlit observatory -->
+  <g transform="translate(545 72)">
+    <rect x="7" y="8" width="470" height="700" rx="22" fill="#d4b8dc"/>
+    <rect width="470" height="700" rx="22" fill="#fffaf2" stroke="#49334f" stroke-width="6"/>
+    <text x="20" y="36" fill="#49334f" font-family="DotGothic16,monospace" font-size="16" font-weight="700" letter-spacing="1">此刻的吸煙室</text><text x="20" y="53" fill="#88749c" font-family="DotGothic16,monospace" font-size="9" letter-spacing="1">TAKE A BREATH TOGETHER</text>
+    <g transform="translate(0 69)">
+      <rect x="14" y="0" width="442" height="153" rx="17" fill="#e4b8d9"/><rect x="8" y="-6" width="442" height="153" rx="17" fill="#fffdf9" stroke="#49334f" stroke-width="4"/>
+      <path d="M12 8a16 16 0 0 1 16-16h402a16 16 0 0 1 16 16v27H12z" fill="url(#bar)"/><path d="M12 31h434" stroke="#49334f" stroke-width="4"/>
+      <text x="25" y="20" fill="#35233f" font-family="DotGothic16,monospace" font-size="17" font-weight="700">12 位正在休息</text>
+      <rect x="361" y="0" width="77" height="25" rx="8" fill="#fffaf4" stroke="#49334f" stroke-width="2.5"/><text x="399" y="17" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="10">← 回首頁</text>
+      <text x="25" y="58" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">你今日完成 3 輪呼吸引導</text>
+      <text x="25" y="79" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">今日所有人共同完成 28 次深呼吸</text>
+      <rect x="25" y="94" width="399" height="38" rx="10" fill="url(#pink)" stroke="#49334f" stroke-width="3"/><text x="225" y="119" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="14" font-weight="700">＋ 加入此刻的休息</text>
+    </g>
+    <g transform="translate(14 239)">
+      <rect x="7" y="7" width="442" height="443" rx="19" fill="#b9a4d1"/><rect width="442" height="443" rx="19" fill="url(#space)" stroke="#49334f" stroke-width="4"/>
+      <g fill="#fff" opacity=".9"><rect x="32" y="50" width="4" height="4"/><rect x="91" y="89" width="3" height="3"/><rect x="146" y="37" width="5" height="5"/><rect x="260" y="82" width="3" height="3"/><rect x="331" y="43" width="4" height="4"/><rect x="395" y="126" width="3" height="3"/><rect x="54" y="163" width="3" height="3"/><rect x="289" y="158" width="4" height="4"/></g>
+      <g transform="translate(323 30)"><path d="M27 0v18H9v11h18v18h11V29h18V18H38V0z" fill="#fff1b4" stroke="#49334f" stroke-width="3"/></g>
+      <path d="M33 115a41 41 0 1 1 0 82a41 41 0 1 1 0-82z" fill="#c9b8ec" stroke="#49334f" stroke-width="3"/><path d="M53 117a34 34 0 1 0 0 68a34 34 0 0 1 0-68z" fill="#30274e"/>
+      <path d="M0 330q95-32 186 3t256-11v121H0z" fill="#a38dbb"/><path d="M0 360q103-24 208 0t234-6v89H0z" fill="#8d78a9"/>
+      <g transform="translate(31 221) scale(.9)"><use href="#pet-pink"/></g><g transform="translate(111 284) scale(.78)"><use href="#pet-violet"/></g><g transform="translate(195 232) scale(.9)"><use href="#pet-mint"/></g><g transform="translate(281 284) scale(.8)"><use href="#pet-pink"/></g><g transform="translate(354 224) scale(.88)"><use href="#pet-violet"/></g>
+      <g fill="#fffaf4" stroke="#49334f" stroke-width="2"><rect x="32" y="260" width="49" height="18" rx="6"/><rect x="112" y="313" width="49" height="18" rx="6"/><rect x="197" y="272" width="49" height="18" rx="6"/><rect x="284" y="313" width="48" height="18" rx="6"/><rect x="356" y="263" width="48" height="18" rx="6"/></g>
+      <g fill="#49334f" font-family="DotGothic16,monospace" font-size="9"><text x="56" y="273" text-anchor="middle">MOMO</text><text x="136" y="326" text-anchor="middle">MORI</text><text x="221" y="285" text-anchor="middle">LUNA</text><text x="308" y="326" text-anchor="middle">PIP</text><text x="380" y="276" text-anchor="middle">MIMI</text></g>
+      <g transform="translate(307 33) scale(.72)"><use href="#cigarette"/></g>
+      <rect x="104" y="386" width="234" height="30" rx="9" fill="#f7efff" stroke="#49334f" stroke-width="2.5"/><text x="221" y="406" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">點擊小人，看看他的煙款與口味</text>
+    </g>
+    <text x="235" y="674" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="13" font-weight="700">02  星際觀景窗</text>
+  </g>
+
+  <!-- 03: retro desktop pet room -->
+  <g transform="translate(1060 72)">
+    <rect x="7" y="8" width="470" height="700" rx="22" fill="#c9b8e0"/>
+    <rect width="470" height="700" rx="22" fill="#fffaf2" stroke="#49334f" stroke-width="6"/>
+    <text x="20" y="36" fill="#49334f" font-family="DotGothic16,monospace" font-size="16" font-weight="700" letter-spacing="1">此刻的吸煙室</text><text x="20" y="53" fill="#88749c" font-family="DotGothic16,monospace" font-size="9" letter-spacing="1">TAKE A BREATH TOGETHER</text>
+    <g transform="translate(0 69)">
+      <rect x="14" y="0" width="442" height="153" rx="17" fill="#e4b8d9"/><rect x="8" y="-6" width="442" height="153" rx="17" fill="#fffdf9" stroke="#49334f" stroke-width="4"/>
+      <path d="M12 8a16 16 0 0 1 16-16h402a16 16 0 0 1 16 16v27H12z" fill="url(#bar)"/><path d="M12 31h434" stroke="#49334f" stroke-width="4"/>
+      <text x="25" y="20" fill="#35233f" font-family="DotGothic16,monospace" font-size="17" font-weight="700">12 位正在休息</text>
+      <rect x="361" y="0" width="77" height="25" rx="8" fill="#fffaf4" stroke="#49334f" stroke-width="2.5"/><text x="399" y="17" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="10">← 回首頁</text>
+      <text x="25" y="58" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">你今日完成 3 輪呼吸引導</text>
+      <text x="25" y="79" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">今日所有人共同完成 28 次深呼吸</text>
+      <rect x="25" y="94" width="399" height="38" rx="10" fill="url(#pink)" stroke="#49334f" stroke-width="3"/><text x="225" y="119" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="14" font-weight="700">＋ 加入此刻的休息</text>
+    </g>
+    <g transform="translate(14 239)">
+      <rect x="7" y="7" width="442" height="443" rx="19" fill="#d4c7e6"/><rect width="442" height="443" rx="19" fill="#e4dff0" stroke="#49334f" stroke-width="4"/>
+      <path d="M4 4h434v435H4z" fill="url(#checker)" opacity=".82"/>
+      <rect x="16" y="19" width="410" height="48" rx="12" fill="url(#violet)" stroke="#49334f" stroke-width="3"/>
+      <text x="33" y="41" fill="#49334f" font-family="DotGothic16,monospace" font-size="12" font-weight="700">MY LITTLE PET ROOM</text><text x="33" y="57" fill="#49334f" font-family="DotGothic16,monospace" font-size="9">VISITORS ARE WANDERING AROUND</text>
+      <rect x="338" y="31" width="62" height="23" rx="7" fill="#fffaf4" stroke="#49334f" stroke-width="2"/><text x="369" y="46" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="9">ONLINE ●</text>
+      <path d="M15 347h412v78H15z" fill="#b8dfb7" stroke="#49334f" stroke-width="3"/>
+      <path d="M25 345v-84h11v-28h24v28h11v84zM367 345v-94h10v-32h27v32h10v94z" fill="#98c994" stroke="#49334f" stroke-width="3"/>
+      <g transform="translate(38 218) scale(.92)"><use href="#pet-violet"/></g><g transform="translate(123 286) scale(.78)"><use href="#pet-mint"/></g><g transform="translate(205 221) scale(.93)"><use href="#pet-pink"/></g><g transform="translate(291 284) scale(.8)"><use href="#pet-violet"/></g><g transform="translate(357 215) scale(.9)"><use href="#pet-mint"/></g>
+      <g fill="#fffaf4" stroke="#49334f" stroke-width="2"><rect x="39" y="258" width="48" height="18" rx="6"/><rect x="125" y="316" width="48" height="18" rx="6"/><rect x="207" y="265" width="48" height="18" rx="6"/><rect x="292" y="313" width="48" height="18" rx="6"/><rect x="358" y="255" width="48" height="18" rx="6"/></g>
+      <g fill="#49334f" font-family="DotGothic16,monospace" font-size="9"><text x="63" y="271" text-anchor="middle">MOMO</text><text x="149" y="329" text-anchor="middle">MORI</text><text x="231" y="278" text-anchor="middle">LUNA</text><text x="316" y="326" text-anchor="middle">PIP</text><text x="382" y="268" text-anchor="middle">MIMI</text></g>
+      <g transform="translate(307 81) scale(.72)"><use href="#cigarette"/></g>
+      <rect x="104" y="386" width="234" height="30" rx="9" fill="#fffaf4" stroke="#49334f" stroke-width="2.5"/><text x="221" y="406" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="11" font-weight="700">點擊小人，看看他的煙款與口味</text>
+    </g>
+    <text x="235" y="674" text-anchor="middle" fill="#49334f" font-family="DotGothic16,monospace" font-size="13" font-weight="700">03  復古桌面寵物室</text>
+  </g>
+  <text x="780" y="804" text-anchor="middle" fill="#88749c" font-family="DotGothic16,monospace" font-size="13" letter-spacing="1">同一組資訊與互動；只更換房間場景、窗框和裝飾配置。視窗均為圓角，畫面元素可用現有網站的像素角色與 CSS／Canvas 實作。</text>
+</svg>

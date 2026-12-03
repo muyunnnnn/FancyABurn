@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dbcfe1" stroke-width="1" opacity=".62"/></pattern>
+    <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#d7cdf2"/><stop offset="1" stop-color="#b5aedf"/></linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="#f8f2e8"/><rect width="1440" height="900" fill="url(#grid)"/>
+  <rect x="31" y="28" width="1378" height="92" rx="12" fill="#d7b1d5"/>
+  <rect x="24" y="20" width="1378" height="92" rx="12" fill="url(#bar)" stroke="#393548" stroke-width="5"/>
+  <text x="62" y="78" fill="#393548" font-family="monospace" font-size="34" font-weight="bold" letter-spacing="2">呼吸引導文字 · 三種顯示方向</text>
+  <text x="1300" y="75" fill="#fff9ef" font-family="monospace" font-size="19" text-anchor="end">PREVIEW 01—03</text>
+  <!-- option 1 -->
+  <g transform="translate(25 150)">
+    <rect x="8" y="8" width="430" height="700" rx="13" fill="#d7b1d5"/>
+    <rect width="430" height="700" rx="13" fill="#fffaf0" stroke="#393548" stroke-width="5"/>
+    <path d="M13 0h404a13 13 0 0 1 13 13v34H0V13A13 13 0 0 1 13 0Z" fill="url(#bar)" stroke="#393548" stroke-width="5"/>
+    <text x="24" y="33" fill="#393548" font-family="monospace" font-size="18" font-weight="bold">01  復古提示視窗</text>
+    <rect x="28" y="74" width="374" height="258" rx="10" fill="#bfd7ee" stroke="#393548" stroke-width="4"/>
+    <rect x="28" y="234" width="374" height="98" rx="0" fill="#a7c99e"/>
+    <path d="M28 247h48v-22h28v18h44v-24h45v22h37v-19h44v22h44v-25h42v28h42v-20h40v37H28Z" fill="#b9aed9"/>
+    <path d="M28 274h70v-19h52v25h54v-24h48v17h48v-20h54v22h48v-17h42v74H28Z" fill="#83b89c"/>
+    <rect x="83" y="146" width="25" height="56" fill="#45394e"/><rect x="71" y="127" width="49" height="37" fill="#dff0d8" stroke="#45394e" stroke-width="4"/>
+    <rect x="82" y="140" width="7" height="9" fill="#302b41"/><rect x="103" y="140" width="7" height="9" fill="#302b41"/>
+    <rect x="323" y="100" width="5" height="22" fill="#fff1b8"/><rect x="315" y="108" width="21" height="5" fill="#fff1b8"/>
+    <rect x="339" y="175" width="5" height="17" fill="#efacc9"/><rect x="333" y="181" width="17" height="5" fill="#efacc9"/>
+    <rect x="30" y="374" width="370" height="236" rx="12" fill="#e8bfd5"/>
+    <rect x="22" y="366" width="370" height="236" rx="12" fill="#fffaf0" stroke="#393548" stroke-width="4"/>
+    <path d="M35 366h344a13 13 0 0 1 13 13v34H22v-34a13 13 0 0 1 13-13Z" fill="url(#bar)" stroke="#393548" stroke-width="4"/>
+    <text x="43" y="397" fill="#393548" font-family="monospace" font-size="16" font-weight="bold">BREATHING GUIDE</text>
+    <rect x="351" y="380" width="13" height="13" fill="#fffaf0" stroke="#393548" stroke-width="3"/><path d="M354 383l7 7m0-7-7 7" stroke="#393548" stroke-width="2"/>
+    <text x="207" y="465" fill="#49334f" font-family="monospace" font-size="34" font-weight="bold" text-anchor="middle">慢慢吸入</text>
+    <text x="207" y="502" fill="#745979" font-family="monospace" font-size="20" font-weight="bold" text-anchor="middle">跟著數字，吸氣四拍</text>
+    <g transform="translate(87 535)"><rect width="52" height="30" rx="4" fill="#f4bfd2" stroke="#393548" stroke-width="3"/><rect x="61" width="52" height="30" rx="4" fill="#d9d3ef" stroke="#393548" stroke-width="3"/><rect x="122" width="52" height="30" rx="4" fill="#d9d3ef" stroke="#393548" stroke-width="3"/><rect x="183" width="52" height="30" rx="4" fill="#d9d3ef" stroke="#393548" stroke-width="3"/><text x="26" y="21" text-anchor="middle" fill="#393548" font-family="monospace" font-size="15" font-weight="bold">1</text><text x="87" y="21" text-anchor="middle" fill="#393548" font-family="monospace" font-size="15" font-weight="bold">2</text><text x="148" y="21" text-anchor="middle" fill="#393548" font-family="monospace" font-size="15" font-weight="bold">3</text><text x="209" y="21" text-anchor="middle" fill="#393548" font-family="monospace" font-size="15" font-weight="bold">4</text></g>
+    <text x="207" y="650" fill="#755e83" font-family="monospace" font-size="16" text-anchor="middle">清楚、親切，最貼近復古桌面風格</text>
+  </g>
+  <!-- option 2 -->
+  <g transform="translate(505 150)">
+    <rect x="8" y="8" width="430" height="700" rx="13" fill="#d7b1d5"/>
+    <rect width="430" height="700" rx="13" fill="#fffaf0" stroke="#393548" stroke-width="5"/>
+    <path d="M13 0h404a13 13 0 0 1 13 13v34H0V13A13 13 0 0 1 13 0Z" fill="url(#bar)" stroke="#393548" stroke-width="5"/>
+    <text x="24" y="33" fill="#393548" font-family="monospace" font-size="18" font-weight="bold">02  高對比字幕條</text>
+    <rect x="28" y="74" width="374" height="258" rx="10" fill="#bfd7ee" stroke="#393548" stroke-width="4"/>
+    <rect x="28" y="234" width="374" height="98" fill="#a7c99e"/>
+    <path d="M28 250h52v-24h32v19h48v-22h49v23h45v-17h44v23h43v-28h41v37h40v-16h40v87H28Z" fill="#b9aed9"/>
+    <path d="M28 280h50v-18h62v24h48v-20h47v19h52v-23h53v24h46v-20h44v66H28Z" fill="#83b89c"/>
+    <rect x="282" y="112" width="5" height="23" fill="#fff1b8"/><rect x="273" y="121" width="23" height="5" fill="#fff1b8"/>
+    <rect x="93" y="148" width="30" height="53" fill="#45394e"/><rect x="79" y="130" width="58" height="38" fill="#dff0d8" stroke="#45394e" stroke-width="4"/><rect x="90" y="143" width="7" height="9" fill="#302b41"/><rect x="117" y="143" width="7" height="9" fill="#302b41"/>
+    <rect x="17" y="372" width="396" height="192" rx="12" fill="#b9b4df"/>
+    <rect x="22" y="362" width="386" height="192" rx="12" fill="#393548" stroke="#262436" stroke-width="5"/>
+    <path d="M35 376h360v12H35z" fill="#cdb9ee"/><rect x="35" y="397" width="8" height="8" fill="#f4bfd2"/><rect x="49" y="397" width="8" height="8" fill="#f4bfd2"/><rect x="63" y="397" width="8" height="8" fill="#f4bfd2"/>
+    <text x="215" y="454" fill="#fffaf0" font-family="monospace" font-size="35" font-weight="bold" text-anchor="middle">慢慢吐出</text>
+    <text x="215" y="493" fill="#f8d783" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle">跟著光點，吐氣六拍</text>
+    <g transform="translate(66 514)"><rect width="38" height="14" fill="#f4bfd2"/><rect x="47" width="38" height="14" fill="#f4bfd2"/><rect x="94" width="38" height="14" fill="#d9d3ef"/><rect x="141" width="38" height="14" fill="#d9d3ef"/><rect x="188" width="38" height="14" fill="#d9d3ef"/><rect x="235" width="38" height="14" fill="#d9d3ef"/></g>
+    <text x="215" y="612" fill="#755e83" font-family="monospace" font-size="16" text-anchor="middle">最醒目；字幕固定在動畫下緣</text>
+    <text x="215" y="638" fill="#755e83" font-family="monospace" font-size="16" text-anchor="middle">不遮住煙與火</text>
+  </g>
+  <!-- option 3 -->
+  <g transform="translate(985 150)">
+    <rect x="8" y="8" width="430" height="700" rx="13" fill="#d7b1d5"/>
+    <rect width="430" height="700" rx="13" fill="#fffaf0" stroke="#393548" stroke-width="5"/>
+    <path d="M13 0h404a13 13 0 0 1 13 13v34H0V13A13 13 0 0 1 13 0Z" fill="url(#bar)" stroke="#393548" stroke-width="5"/>
+    <text x="24" y="33" fill="#393548" font-family="monospace" font-size="18" font-weight="bold">03  呼吸節奏像素燈</text>
+    <rect x="28" y="74" width="374" height="258" rx="10" fill="#bfd7ee" stroke="#393548" stroke-width="4"/>
+    <rect x="28" y="234" width="374" height="98" fill="#a7c99e"/>
+    <path d="M28 246h48v-22h31v19h46v-22h45v21h44v-18h43v23h43v-25h40v34h44v-20h40v96H28Z" fill="#b9aed9"/>
+    <path d="M28 280h60v-20h54v24h54v-21h43v19h48v-23h56v26h48v-19h40v66H28Z" fill="#83b89c"/>
+    <rect x="314" y="102" width="5" height="22" fill="#fff1b8"/><rect x="306" y="110" width="21" height="5" fill="#fff1b8"/>
+    <rect x="90" y="148" width="30" height="53" fill="#45394e"/><rect x="77" y="130" width="56" height="38" fill="#dff0d8" stroke="#45394e" stroke-width="4"/><rect x="88" y="143" width="7" height="9" fill="#302b41"/><rect x="114" y="143" width="7" height="9" fill="#302b41"/>
+    <rect x="29" y="375" width="372" height="226" rx="12" fill="#e8bfd5"/>
+    <rect x="22" y="367" width="372" height="226" rx="12" fill="#fffaf0" stroke="#393548" stroke-width="4"/>
+    <text x="208" y="417" fill="#745979" font-family="monospace" font-size="18" font-weight="bold" text-anchor="middle">現在階段</text>
+    <text x="208" y="463" fill="#49334f" font-family="monospace" font-size="35" font-weight="bold" text-anchor="middle">停 留</text>
+    <text x="208" y="497" fill="#745979" font-family="monospace" font-size="18" font-weight="bold" text-anchor="middle">輕輕停兩拍</text>
+    <g transform="translate(87 526)"><rect width="48" height="34" rx="5" fill="#f4bfd2" stroke="#393548" stroke-width="3"/><rect x="58" width="48" height="34" rx="5" fill="#f4bfd2" stroke="#393548" stroke-width="3"/><rect x="116" width="48" height="34" rx="5" fill="#d9d3ef" stroke="#393548" stroke-width="3"/><rect x="174" width="48" height="34" rx="5" fill="#d9d3ef" stroke="#393548" stroke-width="3"/><text x="24" y="23" text-anchor="middle" fill="#49334f" font-family="monospace" font-size="19" font-weight="bold">1</text><text x="82" y="23" text-anchor="middle" fill="#49334f" font-family="monospace" font-size="19" font-weight="bold">2</text><text x="140" y="23" text-anchor="middle" fill="#49334f" font-family="monospace" font-size="19">3</text><text x="198" y="23" text-anchor="middle" fill="#49334f" font-family="monospace" font-size="19">4</text></g>
+    <text x="208" y="653" fill="#755e83" font-family="monospace" font-size="16" text-anchor="middle">節奏最清楚；動畫只在目前拍數亮起</text>
+  </g>
+  <text x="720" y="886" fill="#665874" font-family="monospace" font-size="14" text-anchor="middle">三種都保留大字與清楚停留時間；比較閱讀感與視覺焦點</text>
+</svg>
