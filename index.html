@@ -445,7 +445,11 @@ body.room-mode #room .sectionhead{margin:0 4px 8px 12px;padding:2px 4px}
 .library-spec b{overflow:hidden;font-size:11px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
 .library-swatches{display:flex;flex:none;gap:2px}
 .library-swatches i{width:10px;height:10px;border:1px solid #37374b;border-radius:3px;background:var(--swatch)}
-.library-card .library-card-date{flex:0 1 auto;min-width:0;max-width:100%;margin:0;color:#897b9e;font:11px/1.4 'DotGothic16',monospace;white-space:normal;overflow-wrap:anywhere}
+.library-card-meta{flex-wrap:nowrap}
+.library-card .library-card-date{flex:0 0 auto;min-width:0;max-width:none;margin:0;color:#897b9e;font:9px/1.4 'DotGothic16',monospace;white-space:nowrap;overflow:visible;overflow-wrap:normal}
+.library-card.exporting-card{width:520px!important;max-width:520px!important;margin:0!important}
+.library-card.exporting-card .library-card-date{font-size:11px}
+.library-card.exporting-card .library-card-identity{max-width:58%}
 .library-card-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:auto;padding:2px 0}
 .library-card-actions button{flex:0 0 auto;width:auto;min-width:0;min-height:34px;padding:5px 10px;border:2px solid #37374b;border-radius:8px;color:#37374b;font:13px 'DotGothic16',monospace;white-space:nowrap;box-shadow:2px 2px #b9b6e7;transition:transform .12s,box-shadow .12s}
 .library-use-button{background:#f4bfd2}
@@ -933,8 +937,12 @@ function renderLibrary(){
     let selectedPattern=s.patternType==='kaomoji'?(s.kaomoji||kaomojiList[0]):(s.pattern||patternList[0]);
     let maker=s.creatorNickname||smokeMakerNickname();
     let createdAt=Number(s.createdAt||s.id);
-    let dateText=createdAt?new Intl.DateTimeFormat(({'zh-TW':'zh-TW','zh-CN':'zh-CN',ja:'ja-JP',en:'en-US',ko:'ko-KR'})[currentLanguage]||'zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(createdAt)):(s.date||'');
-    return `<article class="card library-card"><div class="library-card-titlebar"><span>${t('YOUR COLLECTION')} · ${String(a.length-i).padStart(2,'0')}</span><button class="delete-design" type="button" data-delete-design="${i}">${t('刪除')}</button></div><div class="cardvisual"><span class="library-card-heart" aria-hidden="true">♥</span><span class="library-card-star library-card-star-a" aria-hidden="true">✦</span><span class="library-card-star library-card-star-b" aria-hidden="true">✧</span><canvas class="cig-art" id="collection-cig-${i}" width="320" height="64" aria-label="${esc(s.name)}像素煙"></canvas></div><div class="library-card-content"><h3 translate="no">${esc(s.name)}</h3><div class="library-pattern-panel"><div class="library-pattern-heading"><span>${t('煙身圖案')}</span><b>${t(patternMode)}</b></div><div class="library-pattern-art"><canvas id="collection-pattern-${i}" width="320" height="64" aria-label="${esc(selectedPattern)}"></canvas></div></div><div class="library-specs"><div class="library-spec library-spec-flavor"><small>${t('口味：')}</small><b>${esc(t(s.flavor||'未設定'))}</b></div><div class="library-spec" style="grid-column:1/-1"><small>${t('煙身顏色')}</small><span class="library-swatches" aria-hidden="true"><i style="--swatch:${color}"></i>${gradientOn?`<i style="--swatch:${second}"></i>`:''}</span><b>${t(mode)}</b></div></div><div class="library-card-meta"><p class="library-card-date">✧ ${esc(dateText)}</p><div class="library-card-identity" aria-label="${t('試用者暱稱')}"><span>ID</span><b translate="no">${esc(maker)}</b></div></div><div class="library-card-actions"><button type="button" class="library-use-button" onclick="loadSmoke(${i})">${t('再次使用')}</button><button type="button" class="library-download-button" onclick="exportPack(this)"><span class="desktop-label">${t('煙盒 PNG')}</span><span class="mobile-label">${t('儲存到相簿')}</span></button></div></div></article>`
+    let dateText=s.date||'';
+    if(createdAt){
+      const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(createdAt)).map(part=>[part.type,part.value]));
+      dateText=`${parts.year}/${parts.month}/${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
+    }
+    return `<article class="card library-card"><div class="library-card-titlebar"><span>${t('YOUR COLLECTION')} · ${String(a.length-i).padStart(2,'0')}</span><button class="delete-design" type="button" data-delete-design="${i}">${t('刪除')}</button></div><div class="cardvisual"><span class="library-card-heart" aria-hidden="true">♥</span><span class="library-card-star library-card-star-a" aria-hidden="true">✦</span><span class="library-card-star library-card-star-b" aria-hidden="true">✧</span><canvas class="cig-art" id="collection-cig-${i}" width="320" height="64" aria-label="${esc(s.name)}像素煙"></canvas></div><div class="library-card-content"><h3 translate="no">${esc(s.name)}</h3><div class="library-pattern-panel"><div class="library-pattern-heading"><span>${t('煙身圖案')}</span><b>${t(patternMode)}</b></div><div class="library-pattern-art"><canvas id="collection-pattern-${i}" width="320" height="64" aria-label="${esc(selectedPattern)}"></canvas></div></div><div class="library-specs"><div class="library-spec library-spec-flavor"><small>${t('口味：')}</small><b>${esc(t(s.flavor||'未設定'))}</b></div><div class="library-spec" style="grid-column:1/-1"><small>${t('煙身顏色')}</small><span class="library-swatches" aria-hidden="true"><i style="--swatch:${color}"></i>${gradientOn?`<i style="--swatch:${second}"></i>`:''}</span><b>${t(mode)}</b></div></div><div class="library-card-meta"><p class="library-card-date">✧ ${esc(dateText)}</p><div class="library-card-identity" aria-label="${t('試用者暱稱')}"><span>ID</span><b translate="no">${esc(maker)}</b></div></div><div class="library-card-actions"><button type="button" class="library-use-button" onclick="loadSmoke(${i})">${t('再次使用')}</button><button type="button" class="library-download-button" onclick="window.exportPack(this)"><span class="desktop-label">${t('煙盒 PNG')}</span><span class="mobile-label">${t('儲存到相簿')}</span></button></div></div></article>`
   }).join(''):'<div class="empty">'+t('還沒有收藏。')+'<br>'+t('設計你的第一支煙，留下一個新儀式。')+'</div>';
   box.querySelectorAll('[data-delete-design]').forEach(button=>{
     const design=a[Number(button.dataset.deleteDesign)];
@@ -966,13 +974,17 @@ let hiddenSince = document.hidden ? Date.now() : null;
 let serverOffset = 0;
 let presenceView = {online:0, people:[]};
 let expiryTimer;
+let localRestingOverride = null;
 sessionStorage.removeItem('joined'); // A fresh page opens on the home screen.
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
     hiddenSince = Date.now();
     publishPresence(true); // Start the grace period at the moment the tab goes into the background.
   }else{
-    if(hiddenSince!==null && Date.now()-hiddenSince>=presenceLifetime)sessionStorage.removeItem('joined');
+    if(hiddenSince!==null && Date.now()-hiddenSince>=presenceLifetime){
+      sessionStorage.removeItem('joined');
+      localRestingOverride=false;
+    }
     hiddenSince = null;
     publishPresence(true);
     updatePresenceView();
@@ -983,6 +995,7 @@ let sendBreath = () => {};
 const pendingPrefix = 'fancyBreath:';
 
 function isRestingHere(){
+  if(localRestingOverride!==null)return localRestingOverride;
   const joined=sessionStorage.getItem('joined');
   if(!joined)return false;
   if(joined===(localStorage.getItem('roomLastLeave') || '1'))return true;
@@ -1171,26 +1184,42 @@ function alignIgniteFlameToTip(){let box=document.getElementById('ignitebox'),ar
 function trackIgniteTip(){cancelAnimationFrame(window._emberTrack);const follow=()=>{let box=document.getElementById('ignitebox');if(!box)return;alignIgniteFlameToTip();if(box.classList.contains('lit')&&!box.classList.contains('departing')){window._emberTrack=0;return}if(['approaching','lid-open','departing'].some(state=>box.classList.contains(state)))window._emberTrack=requestAnimationFrame(follow);else window._emberTrack=0};follow()}
 function flickerIgnition(box){clearTimeout(window._tipFlameTimer);const vary=()=>{if(!box.classList.contains('lid-open')&&!box.classList.contains('lit'))return;box.style.setProperty('--flame-transition',`${260+Math.random()*360|0}ms`);box.style.setProperty('--ember-scale',(0.91+Math.random()*.1).toFixed(2));box.style.setProperty('--ember-tilt',`${((Math.random()-.5)*3.2).toFixed(1)}deg`);box.style.setProperty('--ember-opacity',(0.91+Math.random()*.09).toFixed(2));box.style.setProperty('--lighter-scale',(0.93+Math.random()*.12).toFixed(2));box.style.setProperty('--lighter-tilt',`${((Math.random()-.5)*3.4).toFixed(1)}deg`);window._tipFlameTimer=setTimeout(vary,260+Math.random()*560)};vary()}
 function lightUp(){let box=document.getElementById('ignitebox');if(box.classList.contains('approaching')||box.classList.contains('lit'))return;let button=document.getElementById('lighter-continue-button');if(button)button.disabled=true;clearTimeout(window._tipFlameTimer);cancelAnimationFrame(window._emberTrack);box.dataset.lighter=selectedLighter;box.classList.add('approaching');trackIgniteTip();playLighterSound(selectedLighter,.85);window._igniteAction=setTimeout(()=>{box.classList.add('lid-open');if(selectedLighter==='orb')drawLighter(document.getElementById('lighter-art'),'orb',true);flickerIgnition(box);if(selectedLighter==='basic'||selectedLighter==='windproof'){box.classList.add('pressing');window._ignitePress=setTimeout(()=>box.classList.remove('pressing'),150)}},850);window._igniteDepart=setTimeout(()=>{clearTimeout(window._tipFlameTimer);box.classList.remove('approaching','pressing');box.classList.add('departing');window._igniteStart=setTimeout(()=>{box.classList.remove('departing');box.classList.add('lit');flickerIgnition(box);startRoomSmoke();runBreathGuide()},850)},1850)}
+function drawPaperTexture(ctx,width,height){
+  ctx.fillStyle='#f6f5f2';ctx.fillRect(0,0,width,height);
+  const glow=ctx.createRadialGradient(width*.48,height*.42,0,width*.48,height*.42,Math.max(width,height)*.72);
+  glow.addColorStop(0,'rgba(255,255,255,.68)');glow.addColorStop(1,'rgba(226,225,222,.42)');ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+  let seed=40712;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+  for(let i=0;i<5200;i++){let x=random()*width,y=random()*height,size=.5+random()*2.2;ctx.fillStyle=`rgba(118,119,120,${.012+random()*.035})`;ctx.fillRect(x,y,size,size)}
+  for(let i=0;i<38;i++){
+    let y=random()*height,curve=(random()-.5)*height*.18;
+    ctx.beginPath();ctx.moveTo(-30,y);ctx.bezierCurveTo(width*.28,y+curve,width*.68,y-curve,width+30,y+(random()-.5)*80);
+    ctx.strokeStyle=`rgba(125,126,126,${.035+random()*.035})`;ctx.lineWidth=1+random()*2;ctx.stroke();
+  }
+}
+function imageFromDataUrl(url){return new Promise((resolve,reject)=>{let image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=url})}
+function imageFromUrl(url){return new Promise((resolve,reject)=>{let image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=url})}
 async function exportPack(button){
   const card=button.closest('.library-card');
   if(!card || button.dataset.exporting)return;
   const filename='來根小煙-'+card.querySelector('h3').textContent+'.png';
-  let url;
-  button.dataset.exporting='true';
+  let url,previousWidth=card.style.width,previousMaxWidth=card.style.maxWidth;
+  button.dataset.exporting='true';card.classList.add('exporting-card');card.style.width='520px';card.style.maxWidth='520px';
   try{
     await document.fonts.ready;
-    url=await modernScreenshot.domToPng(card,{
-      scale:2,
-      style:{transform:'none',margin:'0'}
-    });
+    const cardUrl=await modernScreenshot.domToPng(card,{scale:2,style:{transform:'none',margin:'0'}});
+    const cardImage=await imageFromDataUrl(cardUrl),paper=document.createElement('canvas');
+    paper.width=1200;paper.height=1800;const ctx=paper.getContext('2d');ctx.imageSmoothingEnabled=false;const paperTexture=await imageFromUrl('paper-texture.jpg');ctx.drawImage(paperTexture,0,0,paper.width,paper.height);
+    const maxWidth=620,maxHeight=1320,scale=Math.min(maxWidth/cardImage.width,maxHeight/cardImage.height),cardWidth=Math.round(cardImage.width*scale),cardHeight=Math.round(cardImage.height*scale),left=Math.round((paper.width-cardWidth)/2),top=Math.round((paper.height-cardHeight)/2);
+    ctx.save();ctx.shadowColor='rgba(60,48,66,.22)';ctx.shadowBlur=20;ctx.shadowOffsetY=14;ctx.fillStyle='#fffaf4';ctx.fillRect(left,top,cardWidth,cardHeight);ctx.restore();ctx.drawImage(cardImage,left,top,cardWidth,cardHeight);url=paper.toDataURL('image/png');window._lastExportUrl=url;
   }catch(error){
-    console.warn('Card image export failed',error);
+    console.warn('Paper-backed card export failed',error);
     toast(t('圖片產生失敗，請再試一次。'));
     return;
   }finally{
-    delete button.dataset.exporting;
+    card.classList.remove('exporting-card');card.style.width=previousWidth;card.style.maxWidth=previousMaxWidth;delete button.dataset.exporting;
   }
-  if(mobileLayout.matches){
+  const previewExport=new URLSearchParams(location.search).has('preview');
+  if(mobileLayout.matches||previewExport){
     try{
       if(navigator.canShare && navigator.share){
         const binary=atob(url.split(',')[1]);
@@ -1206,6 +1235,7 @@ async function exportPack(button){
   const link=document.createElement('a');link.download=filename;link.href=url;
   document.body.append(link);link.click();link.remove();
 }
+window.exportPack=exportPack;
 const ROOM_WEATHER_URL='https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=1';
 let roomTimezone='Asia/Taipei',roomWeatherState=null,roomWeatherRefresh=null,roomClockRefresh=null;
 function updateRoomClock(){let el=document.getElementById('room-current-time');if(el){let options={hour:'2-digit',minute:'2-digit',hour12:false,timeZone:roomTimezone};el.textContent=new Intl.DateTimeFormat('zh-TW',options).format(new Date())}roomSkyColor()}
@@ -1301,13 +1331,16 @@ function closePersonInfo(){let modal=document.getElementById('person-detail');mo
     leaveRestingGroup();
     return;
   }
+  localRestingOverride=true;
   sessionStorage.setItem('joined',localStorage.getItem('roomLastLeave') || '1');
   publishPresence();
   renderRoom();
   roomScene.focus({preventScroll:true});
 }
 function leaveRestingGroup(){
+  localRestingOverride=false;
   sessionStorage.removeItem('joined');
+  roomParticipants=roomParticipants.filter(person=>person.uid!==roomLive.uid);
   refreshLiveRoom();
   publishPresence(true);
 }
@@ -1504,4 +1537,47 @@ window.addEventListener('blur',()=>{if(roomInhalePointer)finishRoomInhale({})});
 
 setSky();setInterval(setSky,60000);updateRoomClock();drawHomeLandscape('home-landscape');drawHomeLandscape('profile-landscape');renderOptions();renderLighters();updatePreview();refreshLiveNumbers();loadLanguage();initProfile();initScrollRail(document.querySelector(".builder-options-scroll"),"builder-scroll-rail");initScrollRail(document.querySelector(".profile-setup"),"profile-scroll-rail");initRoomBreathingInteraction();wanderCharacter();setInterval(wanderCharacter,5200);setInterval(updateRoomSmoke,1000);
 connectLiveRoom().catch(err=>{console.warn('Room startup:',err.message);roomLive.error=true;refreshLiveRoom()});
+</script><script>
+window.exportPack=async function(button){
+  const card=button&&button.closest('.library-card');
+  if(!card)return;
+  const name=card.querySelector('h3')?.textContent||'來根小煙';
+  const filename='來根小煙-'+name+'.png';
+  button.disabled=true;
+  const loadImage=url=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url});
+  const paper=document.createElement('canvas');paper.width=1200;paper.height=1800;
+  const ctx=paper.getContext('2d');
+  try{const paperTexture=await loadImage('paper-texture.jpg');ctx.drawImage(paperTexture,0,0,paper.width,paper.height)}catch(error){ctx.fillStyle='#f6f5f2';ctx.fillRect(0,0,paper.width,paper.height)}
+  let cardImage=null;
+  try{
+    if(window.modernScreenshot?.domToPng){
+      const data=await window.modernScreenshot.domToPng(card,{scale:2,style:{transform:'none',margin:'0'}});
+      cardImage=await loadImage(data);
+    }
+  }catch(error){console.warn('DOM export fallback',error)}
+  const maxWidth=620,maxHeight=1320;
+  if(cardImage){
+    const scale=Math.min(maxWidth/cardImage.width,maxHeight/cardImage.height),w=Math.round(cardImage.width*scale),h=Math.round(cardImage.height*scale),x=Math.round((paper.width-w)/2),y=Math.round((paper.height-h)/2);
+    ctx.save();ctx.shadowColor='rgba(60,48,66,.22)';ctx.shadowBlur=20;ctx.shadowOffsetY=14;ctx.fillStyle='#fffaf4';ctx.fillRect(x,y,w,h);ctx.restore();ctx.drawImage(cardImage,x,y,w,h);
+  }else{
+    const w=560,h=980,x=(paper.width-w)/2,y=(paper.height-h)/2;
+    ctx.save();ctx.shadowColor='rgba(60,48,66,.22)';ctx.shadowBlur=20;ctx.shadowOffsetY=14;ctx.fillStyle='#fffafb';ctx.fillRect(x,y,w,h);ctx.restore();
+    ctx.strokeStyle='#37374b';ctx.lineWidth=5;ctx.strokeRect(x+2,y+2,w-4,h-4);
+    ctx.fillStyle='#b9b6e7';ctx.fillRect(x+4,y+4,w-8,58);ctx.fillStyle='#37374b';ctx.font='20px monospace';ctx.fillText('YOUR COLLECTION',x+22,y+39);
+    const cig=card.querySelector('.cardvisual canvas'),pattern=card.querySelector('.library-pattern-art canvas');
+    if(cig){const img=await loadImage(cig.toDataURL());ctx.drawImage(img,x+35,y+100,w-70,112)}
+    ctx.fillStyle='#49334f';ctx.font='bold 24px sans-serif';ctx.fillText(name,x+28,y+258);
+    if(pattern){const img=await loadImage(pattern.toDataURL());ctx.drawImage(img,x+35,y+320,w-70,112)}
+    const specs=[...card.querySelectorAll('.library-spec b')].map(el=>el.textContent.trim()).filter(Boolean);
+    ctx.font='18px sans-serif';ctx.fillText('口味：'+(card.querySelector('.library-spec-flavor b')?.textContent.trim()||''),x+28,y+485);
+    ctx.fillText('煙身顏色：'+(specs[1]||''),x+28,y+540);
+    ctx.fillStyle='#897b9e';ctx.font='15px monospace';ctx.fillText(card.querySelector('.library-card-date')?.textContent.trim()||'',x+28,y+602);
+    ctx.fillStyle='#49334f';ctx.font='18px sans-serif';ctx.fillText('ID '+(card.querySelector('.library-card-identity b')?.textContent.trim()||''),x+28,y+650);
+  }
+  const url=paper.toDataURL('image/png');window._lastExportUrl=url;
+  const preview=document.getElementById('export-preview');
+  if(preview&&(window.matchMedia('(max-width:520px)').matches||new URLSearchParams(location.search).has('preview'))){preview.querySelector('img').src=url;preview.showModal()}
+  else{const link=document.createElement('a');link.download=filename;link.href=url;document.body.append(link);link.click();link.remove()}
+  button.disabled=false;
+};
 </script></body></html>
