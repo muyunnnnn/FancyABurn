@@ -429,7 +429,7 @@ body.room-mode #room .sectionhead{margin:0 4px 8px 12px;padding:2px 4px}
 .library-card-star-b{right:18px;bottom:10px;color:#b4a4d8;font-size:12px}
 .library-card-content{display:flex;flex:1;min-width:0;flex-direction:column;padding:0 13px 13px}
 .library-card-content h3{display:-webkit-box;overflow:hidden;margin:2px 0 9px;color:#37374b;font-size:15px;line-height:1.45;text-overflow:ellipsis;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.library-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px;min-width:0}
+.library-card-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px;min-width:0}
 .library-card-identity{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 0 0 auto;color:#37374b;min-width:0;max-width:58%}
 .library-card-identity span{flex:none;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#9b8bb3;font:10px/1.2 'DotGothic16',monospace;letter-spacing:.4px}
 .library-card-identity b{overflow:hidden;color:#49334f;font:700 12px/1.3 'DotGothic16',monospace;text-overflow:ellipsis;white-space:nowrap}
@@ -445,7 +445,7 @@ body.room-mode #room .sectionhead{margin:0 4px 8px 12px;padding:2px 4px}
 .library-spec b{overflow:hidden;font-size:11px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
 .library-swatches{display:flex;flex:none;gap:2px}
 .library-swatches i{width:10px;height:10px;border:1px solid #37374b;border-radius:3px;background:var(--swatch)}
-.library-card-date{overflow:hidden;margin:0;color:#897b9e;font:11px/1.3 'DotGothic16',monospace;text-overflow:ellipsis;white-space:nowrap}
+.library-card .library-card-date{flex:0 1 auto;min-width:0;max-width:100%;margin:0;color:#897b9e;font:11px/1.4 'DotGothic16',monospace;white-space:normal;overflow-wrap:anywhere}
 .library-card-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:auto;padding:2px 0}
 .library-card-actions button{flex:0 0 auto;width:auto;min-width:0;min-height:34px;padding:5px 10px;border:2px solid #37374b;border-radius:8px;color:#37374b;font:13px 'DotGothic16',monospace;white-space:nowrap;box-shadow:2px 2px #b9b6e7;transition:transform .12s,box-shadow .12s}
 .library-use-button{background:#f4bfd2}
@@ -933,7 +933,7 @@ function renderLibrary(){
     let selectedPattern=s.patternType==='kaomoji'?(s.kaomoji||kaomojiList[0]):(s.pattern||patternList[0]);
     let maker=s.creatorNickname||smokeMakerNickname();
     let createdAt=Number(s.createdAt||s.id);
-    let dateText=createdAt?new Intl.DateTimeFormat(({'zh-TW':'zh-TW','zh-CN':'zh-CN',ja:'ja-JP',en:'en-US',ko:'ko-KR'})[currentLanguage]||'zh-TW',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(createdAt)):(s.date||'');
+    let dateText=createdAt?new Intl.DateTimeFormat(({'zh-TW':'zh-TW','zh-CN':'zh-CN',ja:'ja-JP',en:'en-US',ko:'ko-KR'})[currentLanguage]||'zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(createdAt)):(s.date||'');
     return `<article class="card library-card"><div class="library-card-titlebar"><span>${t('YOUR COLLECTION')} · ${String(a.length-i).padStart(2,'0')}</span><button class="delete-design" type="button" data-delete-design="${i}">${t('刪除')}</button></div><div class="cardvisual"><span class="library-card-heart" aria-hidden="true">♥</span><span class="library-card-star library-card-star-a" aria-hidden="true">✦</span><span class="library-card-star library-card-star-b" aria-hidden="true">✧</span><canvas class="cig-art" id="collection-cig-${i}" width="320" height="64" aria-label="${esc(s.name)}像素煙"></canvas></div><div class="library-card-content"><h3 translate="no">${esc(s.name)}</h3><div class="library-pattern-panel"><div class="library-pattern-heading"><span>${t('煙身圖案')}</span><b>${t(patternMode)}</b></div><div class="library-pattern-art"><canvas id="collection-pattern-${i}" width="320" height="64" aria-label="${esc(selectedPattern)}"></canvas></div></div><div class="library-specs"><div class="library-spec library-spec-flavor"><small>${t('口味：')}</small><b>${esc(t(s.flavor||'未設定'))}</b></div><div class="library-spec" style="grid-column:1/-1"><small>${t('煙身顏色')}</small><span class="library-swatches" aria-hidden="true"><i style="--swatch:${color}"></i>${gradientOn?`<i style="--swatch:${second}"></i>`:''}</span><b>${t(mode)}</b></div></div><div class="library-card-meta"><p class="library-card-date">✧ ${esc(dateText)}</p><div class="library-card-identity" aria-label="${t('試用者暱稱')}"><span>ID</span><b translate="no">${esc(maker)}</b></div></div><div class="library-card-actions"><button type="button" class="library-use-button" onclick="loadSmoke(${i})">${t('再次使用')}</button><button type="button" class="library-download-button" onclick="exportPack(this)"><span class="desktop-label">${t('煙盒 PNG')}</span><span class="mobile-label">${t('儲存到相簿')}</span></button></div></div></article>`
   }).join(''):'<div class="empty">'+t('還沒有收藏。')+'<br>'+t('設計你的第一支煙，留下一個新儀式。')+'</div>';
   box.querySelectorAll('[data-delete-design]').forEach(button=>{
@@ -982,8 +982,15 @@ document.addEventListener('visibilitychange',()=>{
 let sendBreath = () => {};
 const pendingPrefix = 'fancyBreath:';
 
+function isRestingHere(){
+  const joined=sessionStorage.getItem('joined');
+  if(!joined)return false;
+  if(joined===(localStorage.getItem('roomLastLeave') || '1'))return true;
+  sessionStorage.removeItem('joined');
+  return false;
+}
 function presencePayload() {
-  if (!sessionStorage.getItem('joined')) return {joined:false};
+  if (!isRestingHere()) return {joined:false};
   const burning = JSON.parse(localStorage.getItem('slowRoomSmoke') || 'null');
   const smoking = burning && Date.now() - burning.startedAt < ROOM_SMOKE_DURATION;
   const designing = document.getElementById('builder').classList.contains('active');
@@ -1144,7 +1151,7 @@ function updatePresenceView(){
 
 function livePeople(){
   if(!roomLive.connected)return [];
-  return presenceView.people.map(person=>({...person,isUser:person.uid===roomLive.uid,
+  return presenceView.people.filter(person=>person.uid!==roomLive.uid || isRestingHere()).map(person=>({...person,isUser:person.uid===roomLive.uid,
     breathCount:roomLive.counts?.[person.uid] || 0}));
 }
 
@@ -1229,7 +1236,7 @@ function updateRoomSmoke(){
   if(holder.dataset.smokeId!=='idle-preview'){holder.dataset.smokeId='idle-preview';drawCigarette(document.getElementById('room-cig-art'),fallback)}
 }
 function scheduleRoomAsh(smokeId){clearTimeout(window._roomAshTimeout);window._roomAshTimeout=setTimeout(()=>{let stored;try{stored=JSON.parse(localStorage.getItem('slowRoomSmoke')||'null')}catch(e){stored=null}if(!stored||String(stored.id)!==smokeId||Date.now()-stored.startedAt>=ROOM_SMOKE_DURATION)return;let holder=document.getElementById('room-cigarette');if(holder&&!holder.hidden){let ash=document.createElement('span');ash.className='room-cig-ash';ash.style.left=holder.style.getPropertyValue('--tip-x')||'96%';holder.appendChild(ash);setTimeout(()=>ash.remove(),1500)}scheduleRoomAsh(smokeId)},5500+Math.random()*9000)}
-function renderRoom(){updateRoomSmoke();const joined=Boolean(sessionStorage.getItem('joined'));
+function renderRoom(){updateRoomSmoke();const joined=isRestingHere();
   const openUid=roomParticipants[activeRoomPersonIndex]?.uid;
   roomParticipants=livePeople();
   const ready=roomLive.connected && roomLive.users!==null && !roomLive.error;
@@ -1289,24 +1296,23 @@ smokeLabel.textContent=typeof smoke.name==='string'?smoke.name.trim():'';
 smokeLabel.hidden=!smokeLabel.textContent;
 document.getElementById('person-detail-title').textContent=person.name;document.getElementById('person-detail-status').textContent=t(person.status);let breathCount=Number(person.breathCount||0);document.getElementById('person-breath-count').textContent=`${breathCount} ${t('輪')}`;drawAvatar(document.getElementById('person-detail-avatar'),Number.isInteger(person.avatar)?person.avatar:0,person.accessory||'none',person.avatarColor||'original');document.getElementById('person-cig-flavor').textContent=t(smoke.flavor||'未設定');document.getElementById('person-cig-color').textContent=t(gradient?'漸層':'純色');document.getElementById('person-cig-color-swatch').style.background=gradient?`linear-gradient(90deg,${first},${second})`:first;let pattern=smoke.patternType==='kaomoji'?(smoke.kaomoji||smoke.pattern):(smoke.pattern||smoke.kaomoji);document.getElementById('person-cig-pattern').textContent=pattern||t('未設定');drawCigarette(document.getElementById('person-cig-art'),smoke);renderPersonDecor(index);modal.classList.add('show');if(!wasOpen)document.querySelector('#person-detail .person-room-return').focus()}
 function closePersonInfo(){let modal=document.getElementById('person-detail');modal.classList.remove('show');activeRoomPersonIndex=null;let trigger=lastPersonTrigger;lastPersonTrigger=null;if(trigger&&trigger.isConnected)trigger.focus()}document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.getElementById('person-detail').classList.contains('show'))closePersonInfo()});function joinRoom(){
-  if(sessionStorage.getItem('joined')){
+  if(isRestingHere()){
     localStorage.setItem('roomLastLeave',String(Date.now()));
     leaveRestingGroup();
     return;
   }
-  sessionStorage.setItem('joined','1');
+  sessionStorage.setItem('joined',localStorage.getItem('roomLastLeave') || '1');
   publishPresence();
   renderRoom();
   roomScene.focus({preventScroll:true});
 }
 function leaveRestingGroup(){
   sessionStorage.removeItem('joined');
-  presenceView.people=presenceView.people.filter(person=>person.uid!==roomLive.uid);
-  publishPresence(true);
   refreshLiveRoom();
+  publishPresence(true);
 }
 window.addEventListener('storage',event=>{
-  if(event.key==='roomLastLeave' && sessionStorage.getItem('joined'))leaveRestingGroup();
+  if(event.key==='roomLastLeave' && sessionStorage.getItem('joined') && !isRestingHere())leaveRestingGroup();
 });
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',2400)}
 let roomInhalePointer=null,roomExhaleCueTimer=null,roomInhaleAnimationFrame=null;
