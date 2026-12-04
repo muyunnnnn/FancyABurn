@@ -883,7 +883,10 @@ function setLanguage(language){
 }
 function loadLanguage(){let language=localStorage.getItem('slowLanguage')||'zh-TW';setLanguage(language)}
 function wanderCharacter(){let character=document.getElementById('home-character-button');if(!character || character.dataset.manual)return;let x=20+Math.random()*60,y=5+Math.random()*14,previous=parseFloat(character.dataset.x||'48');character.style.setProperty('--facing',x<previous?'-1':'1');character.style.left=x+'%';character.style.bottom=y+'%';character.dataset.x=x}
-function go(id){if(roomInhalePointer)finishRoomInhale({});document.body.classList.toggle('home-mode',id==='home');document.body.classList.toggle('profile-mode',id==='profile');document.body.classList.toggle('builder-mode',id==='builder');document.body.classList.toggle('room-mode',id==='room');document.body.classList.toggle('library-mode',id==='library');document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='builder'){renderBuilderPreviewDecor();suggestSmokeName();updateBuilderScrollRail()}document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='library')renderLibrary();if(id==='room'){renderRoom();startRoomAtmosphere()}window.scrollTo(0,0)}
+function go(id){if(id!=='room' && sessionStorage.getItem('joined')){
+  sessionStorage.removeItem('joined');
+  publishPresence();
+}if(roomInhalePointer)finishRoomInhale({});document.body.classList.toggle('home-mode',id==='home');document.body.classList.toggle('profile-mode',id==='profile');document.body.classList.toggle('builder-mode',id==='builder');document.body.classList.toggle('room-mode',id==='room');document.body.classList.toggle('library-mode',id==='library');document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='builder'){renderBuilderPreviewDecor();suggestSmokeName();updateBuilderScrollRail()}document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='library')renderLibrary();if(id==='room'){renderRoom();startRoomAtmosphere()}window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function smokeMakerNickname(){if(activeProfile&&activeProfile.nickname)return activeProfile.nickname;try{let profile=JSON.parse(localStorage.getItem('slowProfile')||'null');if(profile&&profile.nickname)return profile.nickname}catch(e){}return t('小旅人')}
 function readSmokeCollection(){try{let items=JSON.parse(localStorage.getItem('slowcigs')||'[]');return Array.isArray(items)?items:[]}catch{return []}}function writeSmokeCollection(items){try{localStorage.setItem('slowcigs',JSON.stringify(items.slice(0,30)));return true}catch{return false}}function saveSmoke(){selected.name=document.getElementById('smokename').value.trim()||generateDreamName();let createdAt=Date.now();current={...selected,id:createdAt,createdAt,creatorNickname:smokeMakerNickname(),date:new Date(createdAt).toLocaleDateString('zh-TW')};let items=readSmokeCollection();items.unshift(current);writeSmokeCollection(items);toast(t('已收藏')+'「'+current.name+'」');}
@@ -926,6 +929,25 @@ function beginIgnition(){let modal=document.getElementById('ignition');if(!modal
 function taipeiDateKey(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=Object.fromEntries(parts.map(p=>[p.type,p.value]));return `${v.year}-${v.month}-${v.day}`}
 const roomLive = {uid:null, users:null, counts:null, connected:false, error:false};
 let publishPresence = () => {};
+const presenceLifetime = 60000;
+const heartbeatInterval = 15000;
+let hiddenSince = document.hidden ? Date.now() : null;
+let serverOffset = 0;
+let presenceView = {online:0, people:[]};
+let expiryTimer;
+sessionStorage.removeItem('joined'); // A fresh page opens on the home screen.
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    hiddenSince = Date.now();
+    publishPresence(true); // Start the grace period at the moment the tab goes into the background.
+  }else{
+    if(hiddenSince!==null && Date.now()-hiddenSince>=presenceLifetime)sessionStorage.removeItem('joined');
+    hiddenSince = null;
+    publishPresence(true);
+    updatePresenceView();
+    refreshLiveRoom();
+  }
+});
 let sendBreath = () => {};
 const pendingPrefix = 'fancyBreath:';
 
@@ -985,12 +1007,19 @@ async function connectLiveRoom() {
     roomLive.error = true;
     refreshLiveRoom();
   };
-  publishPresence = () => {
-    if (!connection) return;
+  let lastWrite = 0;
+  publishPresence = (force=false) => {
+    if (!connection || (document.hidden && !force)) return;
     const payload = presencePayload(), next = JSON.stringify(payload);
-    if (next === serialized) return;
+    if (!force && next===serialized && Date.now()-lastWrite<heartbeatInterval) return;
+    lastWrite = Date.now();
     serialized = next;
-    set(connection,{...payload, changed:serverTimestamp()}).catch(failed);
+    const entry = connection;
+    set(entry,{...payload, changed:serverTimestamp()}).catch(err=>{
+      if(connection!==entry)return;
+      serialized='';
+      failed(err);
+    });
   };
   const inFlight = new Set();
   sendBreath = key => {
@@ -1020,9 +1049,13 @@ async function connectLiveRoom() {
     },failed);
   }
   watchDay();
+  onValue(ref(db,'.info/serverTimeOffset'),snap=>{
+    serverOffset = Number(snap.val()) || 0;
+    updatePresenceView();
+  });
   onValue(ref(db,'presence'),snap=>{
     roomLive.users = snap.val() || {};
-    refreshLiveRoom();
+    updatePresenceView();
   },failed);
   onValue(ref(db,'.info/connected'),async snap=>{
     const token = ++generation;
@@ -1042,19 +1075,45 @@ async function connectLiveRoom() {
     } catch (err) { failed(err); }
   });
   setInterval(()=>{watchDay();publishPresence()},1000);
-  document.addEventListener('visibilitychange',()=>{watchDay();publishPresence()});
+  document.addEventListener('visibilitychange',watchDay);
 }
 
-function livePeople() {
-  if (!roomLive.connected || !roomLive.users) return [];
-  const result = [];
-  for (const [uid,sessions] of Object.entries(roomLive.users)) {
-    const joined = Object.values(sessions).filter(session=>session.joined)
-      .sort((a,b)=>b.changed-a.changed);
-    if (joined.length) result.push({...joined[0], uid, isUser:uid===roomLive.uid,
-      breathCount:roomLive.counts?.[uid] || 0});
+function summarizePresence(users, now){
+  let online=0, nextExpiry=Infinity;
+  const people=[];
+  for(const [uid,sessions] of Object.entries(users)){
+    let present=false, resting=null;
+    for(const session of Object.values(sessions)){
+      const expiry=session.changed+presenceLifetime;
+      if(!Number.isFinite(expiry) || expiry<=now)continue;
+      present=true;
+      nextExpiry=Math.min(nextExpiry,expiry);
+      if(session.joined && (!resting || session.changed>resting.changed))resting=session;
+    }
+    if(present)online++;
+    if(resting){
+      const {changed,...person}=resting;
+      people.push({...person,uid});
+    }
   }
-  return result;
+  return {online,people,nextExpiry};
+}
+
+function updatePresenceView(){
+  clearTimeout(expiryTimer);
+  const now=Date.now()+serverOffset;
+  const {online,people,nextExpiry}=summarizePresence(roomLive.users || {},now);
+  const changed=online!==presenceView.online || JSON.stringify(people)!==JSON.stringify(presenceView.people);
+  presenceView={online,people};
+  if(Number.isFinite(nextExpiry))expiryTimer=setTimeout(updatePresenceView,nextExpiry-now);
+  // A heartbeat alone should not redraw or reposition the visitors.
+  if(changed || document.getElementById('online-count').textContent==='—')refreshLiveRoom();
+}
+
+function livePeople(){
+  if(!roomLive.connected)return [];
+  return presenceView.people.map(person=>({...person,isUser:person.uid===roomLive.uid,
+    breathCount:roomLive.counts?.[person.uid] || 0}));
 }
 
 const breathDurations={inhale:6000,hold:4000,exhale:8000*2/3};
@@ -1170,7 +1229,7 @@ function renderRoom(){updateRoomSmoke();const joined=Boolean(sessionStorage.getI
   const openUid=roomParticipants[activeRoomPersonIndex]?.uid;
   roomParticipants=livePeople();
   const ready=roomLive.connected && roomLive.users!==null && !roomLive.error;
-  document.getElementById('online-count').textContent=ready?Object.keys(roomLive.users).length:'—';
+  document.getElementById('online-count').textContent=ready?presenceView.online:'—';
   document.getElementById('sync-notice').textContent=roomLive.error?t('即時同步無法使用'):ready?'':t('等待即時連線');
   document.getElementById('people').innerHTML=roomParticipants.map((person,i)=>`<div class="person" role="button" tabindex="0" aria-label="${t('查看')}${esc(person.name)}${t('的煙')}" data-index="${i}" data-self="${person.isUser}" style="--person-x:${(i+1)*100/(roomParticipants.length+1)}%;--person-y:${24+Math.random()*46}%"><div class="avatar"><canvas id="room-avatar-${i}" class="room-avatar-canvas" width="64" height="64"></canvas></div><p translate="no">${esc(person.name)}</p></div>`).join('');placeRoomPeople();if(roomPosition)applyRoomPosition();roomParticipants.forEach((person,i)=>drawAvatar(document.getElementById(`room-avatar-${i}`),person.avatar,person.accessory||'none',person.avatarColor||'original'));document.querySelectorAll('.person').forEach(el=>{el.onclick=()=>personInfo(Number(el.dataset.index));el.onkeydown=e=>{if(e.key==='Enter'||(e.key===' ' && el.dataset.self!=='true')){e.preventDefault();personInfo(Number(el.dataset.index))}}});document.getElementById('count').textContent=ready?roomParticipants.length:'—';let joinButton=document.getElementById('join-room-button');if(joinButton){joinButton.textContent=joined?'− '+t('離開吸煙室'):'＋ '+t('加入此刻的休息');joinButton.disabled=!ready;joinButton.setAttribute('aria-pressed',String(joined))}if(openUid){let index=roomParticipants.findIndex(person=>person.uid===openUid);if(index<0)closePersonInfo();else personInfo(index)}}
 const visitorStickerSvg={
