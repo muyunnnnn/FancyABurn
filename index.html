@@ -750,7 +750,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 `}),s.appendChild(n.createTextNode(E))}i.timeEnd("clone node"),yield d==null?void 0:d(h),u!==!1&&R(h)&&(i.time("embed web font"),yield Ot(h,r),i.timeEnd("embed web font")),i.time("embed node"),ke(h,r);const p=a.length;let b=0;const S=()=>C(this,null,function*(){for(;;){const E=a.pop();if(!E)break;try{yield E}catch(T){r.log.warn("Failed to run task",T)}l==null||l(++b,p)}});l==null||l(b,p),yield Promise.all([...Array.from({length:4})].map(S)),i.timeEnd("embed node"),yield g==null?void 0:g(h);const m=Ht(h,r);return o&&m.insertBefore(o,m.children[0]),s&&m.insertBefore(s,m.children[0]),f&&Ae(r),yield y==null?void 0:y(m),m})}function Ht(e,t){const{width:r,height:n}=t,i=ue(r,n,e.ownerDocument),a=i.ownerDocument.createElementNS(i.namespaceURI,"foreignObject");return a.setAttributeNS(null,"x","0%"),a.setAttributeNS(null,"y","0%"),a.setAttributeNS(null,"width","100%"),a.setAttributeNS(null,"height","100%"),a.append(e),i.appendChild(a),i}function Q(e,t){return C(this,null,function*(){var s;const r=yield k(e,t),n=yield Ue(r),i=fe(n,r.isEnable("removeControlCharacter"));r.autoDestruct||(r.svgStyleElement=ye(r.ownerDocument),r.svgDefsElement=(s=r.ownerDocument)==null?void 0:s.createElementNS(K,"defs"),r.svgStyles.clear());const a=_(i,n.ownerDocument);return yield wt(a,r)})}function zt(e,t){return C(this,null,function*(){const r=yield k(e,t),{log:n,type:i,quality:a,dpi:s}=r,o=yield Q(r);n.time("canvas to blob");const c=yield ct(o,i,a);if(["image/png","image/jpeg"].includes(i)&&s){const u=yield dt(c.slice(0,33));let l=new Uint8Array(u);return i==="image/png"?l=oe(l,s):i==="image/jpeg"&&(l=v(l,s)),n.timeEnd("canvas to blob"),new Blob([l,c.slice(33)],{type:i})}return n.timeEnd("canvas to blob"),c})}function M(e,t){return C(this,null,function*(){const r=yield k(e,t),{log:n,quality:i,type:a,dpi:s}=r,o=yield Q(r);n.time("canvas to data url");let c=o.toDataURL(a,i);if(["image/png","image/jpeg"].includes(a)&&s&&se&&ze){const[u,l]=c.split(",");let f=0,d=!1;if(a==="image/png"){const m=Ve(l);m>=0?(f=Math.ceil((m+28)/3)*4,d=!0):f=33/3*4}else a==="image/jpeg"&&(f=18/3*4);const g=l.substring(0,f),y=l.substring(f),h=window.atob(g),p=new Uint8Array(h.length);for(let m=0;m<p.length;m++)p[m]=h.charCodeAt(m);const b=a==="image/png"?oe(p,s,d):v(p,s),S=window.btoa(String.fromCharCode(...b));c=[u,",",S,y].join("")}return n.timeEnd("canvas to data url"),c})}function _e(e,t){return C(this,null,function*(){const r=yield k(e,t),{width:n,height:i,ownerDocument:a}=r,s=yield M(r),o=ue(n,i,a),c=o.ownerDocument.createElementNS(o.namespaceURI,"image");return c.setAttributeNS(null,"href",s),c.setAttributeNS(null,"height","100%"),c.setAttributeNS(null,"width","100%"),o.appendChild(c),fe(o,r.isEnable("removeControlCharacter"))})}function Xt(e,t){return C(this,null,function*(){const r=yield k(e,t),{ownerDocument:n,width:i,height:a,scale:s,type:o}=r,c=o==="image/svg+xml"?yield _e(r):yield M(r),u=_(c,n);return u.width=Math.floor(i*s),u.height=Math.floor(a*s),u.style.width=`${i}px`,u.style.height=`${a}px`,u})}function Gt(e,t){return C(this,null,function*(){return M(yield k(e,L(D({},t),{type:"image/jpeg"})))})}function Yt(e,t){return C(this,null,function*(){const r=yield k(e,t),n=yield Q(r);return n.getContext("2d").getImageData(0,0,n.width,n.height).data})}function Jt(e,t){return C(this,null,function*(){return M(yield k(e,L(D({},t),{type:"image/png"})))})}function Kt(e,t){return C(this,null,function*(){return M(yield k(e,L(D({},t),{type:"image/webp"})))})}w.createContext=pe,w.destroyContext=Ae,w.domToBlob=zt,w.domToCanvas=Q,w.domToDataUrl=M,w.domToForeignObjectSvg=Ue,w.domToImage=Xt,w.domToJpeg=Gt,w.domToPixel=Yt,w.domToPng=Jt,w.domToSvg=_e,w.domToWebp=Kt,w.loadMedia=x,w.waitUntilLoad=ge,Object.defineProperty(w,Symbol.toStringTag,{value:"Module"})});
 </script>
 <script src="i18n.js"></script><script>
-const flavorList=['薄荷','白桃','葡萄','柚子','荔枝','烏龍','桂花','海鹽','莓果','蜂蜜','檸檬','可可','玫瑰','薰衣草','青蘋果','西瓜','芒果','香草','洋甘菊','雨後','茉莉','蜜桃烏龍','黑醋栗','藍莓','覆盆子','柑橘','佛手柑','梨子','櫻桃','鳳梨','椰子','焦糖','肉桂','杏仁','白茶','抹茶'];
+const flavorList=['薄荷','白桃','葡萄','柚子','荔枝','烏龍','桂花','海鹽','莓果','蜂蜜','檸檬','可可','玫瑰','薰衣草','青蘋果','西瓜','芒果','香草','洋甘菊','雨後','茉莉','蜜桃烏龍','黑醋栗','藍莓','覆盆子','柑橘','佛手柑','梨子','櫻桃','鳳梨'];
 const colorList=['#f2c4bd','#f4a6a6','#f3bd8a','#f2d16f','#e9e99a','#b8d49b','#8bc5a6','#83cbbb','#9ed8d2','#9ccfe4','#9eb5dd','#b6a6d9','#d2a9d0','#e8b5ca','#e9d6c7','#c59b78','#9da59d','#d8d7cf','#a9b7bd','#e2ebe4','#f7d7c4','#e7a77b','#d78686','#c95f6d','#d8a0a8','#f0dfac','#dfc68a','#abc986','#73ad86','#6dbaad','#80c6d1','#729eb5','#7187b5','#8f82be','#aa89bd','#c58cb0','#dc8bab','#e5ad93','#b9876b','#a97958','#71817e','#b0c8bd','#ccd9d8','#e8e3d9','#b8ada1','#ddd1c3','#aac5dc','#d0b6d0','#c5d9ad','#f2e2a4'];
 const dreamNameWords={
   'zh-TW':{thing:['棉花糖','星星碎片','晚安信','雲朵汽水','糖霜星球','月亮郵票','玻璃花瓣','薄荷雨','兔子腳印','海鹽月光','奶油彗星','迷你銀河','草莓月亮','橘子晚霞','藍莓星塵','雨聲耳機','一片雲','小小夢境'],place:['雲端郵局','森林信箱','月球陽台','星星庭院','棉花糖巷','雨後溫室','夜色書店','薄荷海岸','月光車站','玻璃花園','夢裡湖邊'],character:['森林兔','月亮守夜員','雲朵郵差','小狐狸','棉花糖精靈','海邊小熊','晚風旅人','星星收藏家'],adj:['奶油色的','偷偷發光的','軟綿綿的','月光下的','薄霧裡的','莓果味的','晚安色的','剛睡醒的','帶著星塵的','慢半拍的'],verb:['撿起','收藏','寄出','偷藏','捧回','追著','放進','遇見','打包','等候'],time:['凌晨兩點','日落前一分鐘','雨停之後','星期三的月亮','睡不著的晚上','最後一顆星亮起時']},
@@ -1623,36 +1623,40 @@ window.exportPack=async function(button){
     try{const texture=await loadImage(PAPER_TEXTURE_DATA);ctx.drawImage(texture,0,0,paper.width,paper.height)}catch(error){ctx.fillStyle='#f8f3f1';ctx.fillRect(0,0,paper.width,paper.height)}
     // A quiet Y2K paper wash: flat and matte, with no gloss streaks.
     ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba(255,205,232,.23)';ctx.fillRect(0,0,paper.width,paper.height);ctx.fillStyle='rgba(186,215,255,.15)';ctx.fillRect(0,paper.height*.54,paper.width,paper.height*.46);ctx.restore();
-    const cardX=276,cardY=390,cardW=648,cardH=1100,framePad=18;
+    // Keep the card close to the proportions marked in the user's red frame:
+    // a larger, centered portrait card with a compact information grid.
+    const cardX=220,cardY=320,cardW=760,cardH=1160,framePad=18;
     ctx.save();ctx.shadowColor='rgba(69,49,81,.24)';ctx.shadowBlur=26;ctx.shadowOffsetY=15;drawRounded(ctx,cardX-framePad,cardY-framePad,cardW+framePad*2,cardH+framePad*2,28,'#ecd9f2','#d3b3df',5);ctx.restore();
     ctx.save();roundedExportRect(ctx,cardX-4,cardY+3,cardW,cardH,18);ctx.strokeStyle='#8ee4ee';ctx.lineWidth=5;ctx.stroke();roundedExportRect(ctx,cardX+4,cardY-3,cardW,cardH,18);ctx.strokeStyle='#ef9fca';ctx.lineWidth=4;ctx.stroke();ctx.restore();
     drawRounded(ctx,cardX,cardY,cardW,cardH,18,'#faf9ff','#49334f',5);
     const innerX=cardX+18,innerY=cardY+18,innerW=cardW-36;
-    const titleBarH=62;drawRounded(ctx,innerX,innerY,innerW,titleBarH,10,'#d7c0ee','#49334f',3);
+    const titleBarH=70;drawRounded(ctx,innerX,innerY,innerW,titleBarH,10,'#d7c0ee','#49334f',3);
     const collectionTitle=infoValue('.library-card-titlebar span','YOUR COLLECTION');text(ctx,collectionTitle,innerX+20,innerY+39,20,'#49334f','400');
     text(ctx,'FANCY A BURN',innerX+innerW-20,innerY+38,14,'#826b91','400','right');
-    // Left avatar frame, using the same avatar canvas shown on the site.
-    const avatarX=innerX+20,avatarY=innerY+titleBarH+24,avatarW=184,avatarH=252;drawRounded(ctx,avatarX,avatarY,avatarW,avatarH,13,'#fffaf6','#49334f',4);ctx.strokeStyle='#eab8d1';ctx.lineWidth=5;ctx.strokeRect(avatarX+11,avatarY+11,avatarW-22,avatarH-22);
-    let avatarImage=null;for(const id of ['home-character','profile-preview-avatar']){const source=document.getElementById(id);if(source?.toDataURL){try{avatarImage=await loadImage(source.toDataURL('image/png'));if(avatarImage.width)break}catch(error){}}}
-    if(avatarImage)fitImage(ctx,avatarImage,avatarX+24,avatarY+27,avatarW-48,avatarW-48,true);
-    text(ctx,'YOUR LOOK',avatarX+avatarW/2,avatarY+207,13,'#9b7fa5','400','center');
-    const maker=infoValue('.library-card-identity b',smokeMakerNickname());text(ctx,maker,avatarX+avatarW/2,avatarY+232,18,'#49334f','700','center');
-    // Right side keeps the actual smoke-box artwork and its existing information.
-    const rightX=avatarX+avatarW+22,rightW=innerX+innerW-rightX;
-    text(ctx,'LITTLE CREATION',rightX,avatarY+28,16,'#9b7fa5','400');ctx.font="700 27px 'DotGothic16', 'Microsoft JhengHei', monospace";ctx.fillStyle='#49334f';ctx.textAlign='left';wrap(ctx,name,rightX,avatarY+66,rightW,31,2);
-    const cigPanelY=avatarY+86,cigPanelH=158;drawGrid(ctx,rightX,cigPanelY,rightW,cigPanelH,18);
-    const cig=card.querySelector('.cardvisual canvas');if(cig){const cigImage=await loadImage(cig.toDataURL('image/png'));fitImage(ctx,cigImage,rightX+16,cigPanelY+35,rightW-32,cigPanelH-55,true)}
-    text(ctx,'煙身設計',rightX+14,cigPanelY+24,12,'#9b7fa5','400');
-    const patternY=cigPanelY+cigPanelH+22,patternH=128;drawGrid(ctx,rightX,patternY,rightW,patternH,16);text(ctx,'圖案',rightX+14,patternY+25,12,'#9b7fa5','400');
-    const pattern=card.querySelector('.library-pattern-art canvas');if(pattern){const patternImage=await loadImage(pattern.toDataURL('image/png'));fitImage(ctx,patternImage,rightX+15,patternY+38,rightW-30,patternH-53,true)}
-    const patternLabel=infoValue('.library-pattern-heading b','');text(ctx,patternLabel,rightX+rightW-14,patternY+25,12,'#49334f','700','right');
-    // Information rows mirror the web smoke-box card, without action buttons.
-    const infoY=innerY+titleBarH+304,infoW=innerW,boxH=85,gap=14;const flavor=infoValue('.library-spec-flavor b','未設定'),mode=infoValue('.library-specs .library-spec:nth-child(2) b','純色');
+    const maker=infoValue('.library-card-identity b',smokeMakerNickname());
+    const flavor=infoValue('.library-spec-flavor b','未設定'),mode=infoValue('.library-specs .library-spec:nth-child(2) b','純色');
+    const patternLabel=infoValue('.library-pattern-heading b',''),date=infoValue('.library-card-date','');
     const swatchEl=card.querySelector('.library-swatches i'),swatch=swatchEl?.style.getPropertyValue('--swatch')||'#f2c4bd';
-    const infoBox=(x,y,w,label,value,swatchColor)=>{drawRounded(ctx,x,y,w,boxH,12,'#fffdfb','#49334f',3);text(ctx,label,x+17,y+27,13,'#9b7fa5','400');if(swatchColor){ctx.fillStyle=swatchColor;ctx.fillRect(x+17,y+42,22,22);ctx.strokeStyle='#49334f';ctx.lineWidth=2;ctx.strokeRect(x+17,y+42,22,22);text(ctx,value,x+51,y+61,18,'#49334f','700')}else{text(ctx,value,x+17,y+63,19,'#49334f','700')}};
-    infoBox(innerX,infoY,innerW/2-gap/2,'口味',flavor);infoBox(innerX+innerW/2+gap/2,infoY,innerW/2-gap/2,'煙身顏色',mode,swatch);
-    infoBox(innerX,infoY+boxH+gap,innerW/2-gap/2,'圖案',patternLabel||'—');infoBox(innerX+innerW/2+gap/2,infoY+boxH+gap,innerW/2-gap/2,'試用者暱稱',maker);
-    const date=infoValue('.library-card-date','');const metaY=infoY+(boxH+gap)*2+25;text(ctx,'✧ '+date,innerX+6,metaY,14,'#897b9e','400');text(ctx,'保存這一支小小的儀式',innerX+innerW-6,metaY,14,'#9b7fa5','400','right');
+    // Name band: compact, aligned with the main smoke panel rather than floating above it.
+    const nameY=innerY+titleBarH+18,nameH=66;drawRounded(ctx,innerX,nameY,innerW,nameH,10,'#fff8fb','#49334f',3);text(ctx,'煙的名稱',innerX+18,nameY+40,15,'#9b7fa5','400');ctx.font="700 24px 'DotGothic16', 'Microsoft JhengHei', monospace";ctx.fillStyle='#49334f';ctx.textAlign='right';wrap(ctx,name,innerX+innerW-18,nameY+40,innerW-170,27,1);
+    // Centered smoke showcase: this is the strongest visual element of the card.
+    const smokeY=nameY+82,smokeH=270;drawGrid(ctx,innerX,smokeY,innerW,smokeH,18);text(ctx,'煙的展示',innerX+18,smokeY+29,15,'#9b7fa5','400');
+    const cig=card.querySelector('.cardvisual canvas');if(cig){const cigImage=await loadImage(cig.toDataURL('image/png'));fitImage(ctx,cigImage,innerX+38,smokeY+68,innerW-76,126,true)}
+    ctx.save();ctx.globalAlpha=.92;text(ctx,'♥',innerX+26,smokeY+smokeH-22,24,'#ef9fc0','700');text(ctx,'✦',innerX+innerW-28,smokeY+smokeH-20,22,'#e6b64e','700','right');text(ctx,'✧',innerX+innerW-70,smokeY+35,18,'#a391c6','700','right');ctx.restore();
+    // Two equal columns, then one full-width pattern row for a tidy information rhythm.
+    const infoY=smokeY+smokeH+18,infoW=innerW,boxH=82,gap=14;
+    const infoBox=(x,y,w,label,value,swatchColor)=>{drawRounded(ctx,x,y,w,boxH,11,'#fffdfb','#49334f',3);text(ctx,label,x+17,y+27,13,'#9b7fa5','400');if(swatchColor){ctx.fillStyle=swatchColor;ctx.fillRect(x+17,y+42,22,22);ctx.strokeStyle='#49334f';ctx.lineWidth=2;ctx.strokeRect(x+17,y+42,22,22);text(ctx,value,x+51,y+61,18,'#49334f','700')}else{text(ctx,value,x+17,y+63,18,'#49334f','700')}};
+    infoBox(innerX,infoY,(infoW-gap)/2,'口味',flavor);infoBox(innerX+(infoW+gap)/2,infoY,(infoW-gap)/2,'煙身顏色',mode,swatch);
+    const patternY=infoY+boxH+gap,patternH=112;drawRounded(ctx,innerX,patternY,infoW,patternH,11,'#fffdfb','#49334f',3);text(ctx,'圖案',innerX+17,patternY+27,13,'#9b7fa5','400');text(ctx,patternLabel||'—',innerX+infoW-17,patternY+27,13,'#49334f','700','right');
+    const pattern=card.querySelector('.library-pattern-art canvas');if(pattern){const patternImage=await loadImage(pattern.toDataURL('image/png'));fitImage(ctx,patternImage,innerX+22,patternY+38,infoW-44,62,true)}
+    // Lower split: a generous avatar frame on the left, aligned metadata on the right.
+    const lowerY=patternY+patternH+18,avatarX=innerX,avatarY=lowerY,avatarW=194,avatarH=374;drawRounded(ctx,avatarX,avatarY,avatarW,avatarH,13,'#fffaf6','#49334f',4);ctx.strokeStyle='#eab8d1';ctx.lineWidth=5;ctx.strokeRect(avatarX+11,avatarY+11,avatarW-22,avatarH-22);
+    let avatarImage=null;for(const id of ['home-character','profile-preview-avatar']){const source=document.getElementById(id);if(source?.toDataURL){try{avatarImage=await loadImage(source.toDataURL('image/png'));if(avatarImage.width)break}catch(error){}}}
+    if(avatarImage)fitImage(ctx,avatarImage,avatarX+23,avatarY+30,avatarW-46,avatarW-46,true);
+    text(ctx,'使用者外型',avatarX+avatarW/2,avatarY+247,14,'#9b7fa5','400','center');text(ctx,maker,avatarX+avatarW/2,avatarY+278,18,'#49334f','700','center');text(ctx,'YOUR LOOK',avatarX+avatarW/2,avatarY+317,12,'#9b7fa5','400','center');
+    const metaX=avatarX+avatarW+18,metaW=innerX+innerW-metaX,metaH=96,metaGap=15;
+    infoBox(metaX,lowerY,metaW,'ID',maker);infoBox(metaX,lowerY+metaH+metaGap,metaW,'製作時間',date);
+    drawRounded(ctx,metaX,lowerY+(metaH+metaGap)*2,metaW,106,11,'#fffdfb','#49334f',3);text(ctx,'一點可愛圖案',metaX+17,lowerY+(metaH+metaGap)*2+27,13,'#9b7fa5','400');text(ctx,'✦  ♡  ✧  ♡  ✦',metaX+metaW/2,lowerY+(metaH+metaGap)*2+76,21,'#8b779f','700','center');
     ctx.save();ctx.globalAlpha=.85;text(ctx,'♥',cardX+32,cardY+cardH-28,27,'#ef9fc0','700');text(ctx,'✦',cardX+cardW-36,cardY+cardH-28,23,'#e6b64e','700');ctx.restore();
     const url=paper.toDataURL('image/png');window._lastExportUrl=url;
     const preview=document.getElementById('export-preview');
@@ -1660,5 +1664,45 @@ window.exportPack=async function(button){
     else{const link=document.createElement('a');link.download=filename;link.href=url;document.body.append(link);link.click();link.remove()}
   }catch(error){console.warn('Avatar smoke card export failed',error);toast(t('圖片產生失敗，請再試一次。'))}
   finally{delete button.dataset.exporting;button.disabled=false}
+};
+</script><script>
+/* compact portrait export: the avatar and metadata end together, with no bottom motif block */
+window.exportPack=async function(button){
+  const card=button&&button.closest('.library-card');
+  if(!card||button.dataset.exporting)return;
+  const name=(card.querySelector('h3')?.textContent||'來根小煙').trim();
+  const filename='來根小煙-'+name+'.png';
+  button.dataset.exporting='true';button.disabled=true;
+  const loadImage=url=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url});
+  const drawRounded=(ctx,x,y,w,h,r,fill,stroke='#49334f',line=4)=>{roundedExportRect(ctx,x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}};
+  const drawGrid=(ctx,x,y,w,h,step=18)=>{ctx.save();roundedExportRect(ctx,x,y,w,h,12);ctx.clip();ctx.fillStyle='#fffaf7';ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(221,181,214,.34)';ctx.lineWidth=1;for(let xx=x;xx<=x+w;xx+=step){ctx.beginPath();ctx.moveTo(xx,y);ctx.lineTo(xx,y+h);ctx.stroke()}for(let yy=y;yy<=y+h;yy+=step){ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+w,yy);ctx.stroke()}ctx.restore()};
+  const fitImage=(ctx,img,x,y,w,h)=>{if(!img)return;const scale=Math.min(w/img.width,h/img.height),dw=img.width*scale,dh=img.height*scale;ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)};
+  const text=(ctx,value,x,y,size,color='#49334f',weight='400',align='left')=>{ctx.fillStyle=color;ctx.font=`${weight} ${size}px 'DotGothic16','Microsoft JhengHei',monospace`;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(String(value??''),x,y)};
+  const infoValue=(selector,fallback='')=>card.querySelector(selector)?.textContent.trim()||fallback;
+  try{
+    await document.fonts.ready;
+    const paper=document.createElement('canvas');paper.width=1200;paper.height=1800;const ctx=paper.getContext('2d');ctx.imageSmoothingEnabled=false;
+    try{const texture=await loadImage(PAPER_TEXTURE_DATA);ctx.drawImage(texture,0,0,paper.width,paper.height)}catch(error){ctx.fillStyle='#f8f3f1';ctx.fillRect(0,0,paper.width,paper.height)}
+    ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba(255,205,232,.23)';ctx.fillRect(0,0,paper.width,paper.height);ctx.fillStyle='rgba(186,215,255,.15)';ctx.fillRect(0,paper.height*.54,paper.width,paper.height*.46);ctx.restore();
+    const cardX=220,cardY=360,cardW=760,innerX=cardX+18,innerY=cardY+18,innerW=cardW-36,titleBarH=70;
+    const smokeY=innerY+titleBarH+16,smokeH=258,infoY=smokeY+smokeH+18,boxH=82,gap=14,patternY=infoY+boxH+gap,patternH=104,lowerY=patternY+patternH+18,lowerH=220,cardH=lowerY+lowerH+20-cardY;
+    ctx.save();ctx.shadowColor='rgba(69,49,81,.24)';ctx.shadowBlur=26;ctx.shadowOffsetY=15;drawRounded(ctx,cardX-18,cardY-18,cardW+36,cardH+36,28,'#ecd9f2','#d3b3df',5);ctx.restore();
+    ctx.save();roundedExportRect(ctx,cardX-4,cardY+3,cardW,cardH,18);ctx.strokeStyle='#8ee4ee';ctx.lineWidth=5;ctx.stroke();roundedExportRect(ctx,cardX+4,cardY-3,cardW,cardH,18);ctx.strokeStyle='#ef9fca';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+    drawRounded(ctx,cardX,cardY,cardW,cardH,18,'#faf9ff','#49334f',5);
+    drawRounded(ctx,innerX,innerY,innerW,titleBarH,10,'#d7c0ee','#49334f',3);
+    text(ctx,infoValue('.library-card-titlebar span','YOUR COLLECTION'),innerX+20,innerY+39,20,'#49334f','400');text(ctx,'FANCY A BURN',innerX+innerW-20,innerY+38,14,'#826b91','400','right');
+    const flavor=infoValue('.library-spec-flavor b','未設定'),mode=infoValue('.library-specs .library-spec:nth-child(2) b','純色'),date=infoValue('.library-card-date',''),maker=infoValue('.library-card-identity b',smokeMakerNickname()),swatch=card.querySelector('.library-swatches i')?.style.getPropertyValue('--swatch')||'#f2c4bd';
+    drawGrid(ctx,innerX,smokeY,innerW,smokeH,18);text(ctx,name,innerX+innerW-18,smokeY+36,22,'#49334f','700','right');
+    const cig=card.querySelector('.cardvisual canvas');if(cig){const cigImage=await loadImage(cig.toDataURL('image/png'));fitImage(ctx,cigImage,innerX+38,smokeY+70,innerW-76,122)}
+    ctx.save();ctx.globalAlpha=.92;text(ctx,'♥',innerX+26,smokeY+smokeH-22,24,'#ef9fc0','700');text(ctx,'✦',innerX+innerW-28,smokeY+smokeH-20,22,'#e6b64e','700','right');text(ctx,'✧',innerX+innerW-70,smokeY+35,18,'#a391c6','700','right');ctx.restore();
+    const infoBox=(x,y,w,label,value,swatchColor)=>{drawRounded(ctx,x,y,w,boxH,11,'#fffdfb','#49334f',3);text(ctx,label,x+17,y+27,13,'#9b7fa5','400');if(swatchColor){ctx.fillStyle=swatchColor;ctx.fillRect(x+17,y+42,22,22);ctx.strokeStyle='#49334f';ctx.lineWidth=2;ctx.strokeRect(x+17,y+42,22,22);text(ctx,value,x+51,y+61,18,'#49334f','700')}else text(ctx,value,x+17,y+63,18,'#49334f','700')};
+    infoBox(innerX,infoY,(innerW-gap)/2,'口味',flavor);infoBox(innerX+(innerW+gap)/2,infoY,(innerW-gap)/2,'煙身顏色',mode,swatch);
+    drawRounded(ctx,innerX,patternY,innerW,patternH,11,'#fffdfb','#49334f',3);text(ctx,'圖案',innerX+17,patternY+27,13,'#9b7fa5','400');const pattern=card.querySelector('.library-pattern-art canvas');if(pattern){const patternImage=await loadImage(pattern.toDataURL('image/png'));fitImage(ctx,patternImage,innerX+22,patternY+38,innerW-44,55)}
+    const avatarX=innerX,avatarW=218,metaX=avatarX+avatarW+18,metaW=innerX+innerW-metaX,metaH=96,metaGap=15;
+    let avatarImage=null;for(const id of ['home-character','profile-preview-avatar']){const source=document.getElementById(id);if(source?.toDataURL){try{avatarImage=await loadImage(source.toDataURL('image/png'));if(avatarImage.width)break}catch(error){}}}if(avatarImage)fitImage(ctx,avatarImage,avatarX+12,lowerY+4,avatarW-24,lowerH-8);
+    infoBox(metaX,lowerY,metaW,'ID',maker);infoBox(metaX,lowerY+metaH+metaGap,metaW,'製作時間',date);
+    ctx.save();ctx.globalAlpha=.85;text(ctx,'♥',cardX+32,cardY+cardH-24,27,'#ef9fc0','700');text(ctx,'✦',cardX+cardW-36,cardY+cardH-24,23,'#e6b64e','700');ctx.restore();
+    const url=paper.toDataURL('image/png');window._lastExportUrl=url;const preview=document.getElementById('export-preview');if(preview&&(window.matchMedia('(max-width:520px)').matches||new URLSearchParams(location.search).has('preview'))){preview.querySelector('img').src=url;preview.showModal()}else{const link=document.createElement('a');link.download=filename;link.href=url;document.body.append(link);link.click();link.remove()}
+  }catch(error){console.warn('Compact smoke card export failed',error);toast(t('圖片產生失敗，請再試一次。'))}finally{delete button.dataset.exporting;button.disabled=false}
 };
 </script></body></html>

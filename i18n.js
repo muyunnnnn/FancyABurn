@@ -233,10 +233,10 @@ var UI_TRANSLATIONS = {
 '狗':['狗','ポメラニアン','Pomeranian','포메라니アン']
 };
 var FLAVOR_LOCALES = {
-'zh-CN':'薄荷|白桃|葡萄|柚子|荔枝|乌龙|桂花|海盐|莓果|蜂蜜|柠檬|可可|玫瑰|薰衣草|青苹果|西瓜|芒果|香草|洋甘菊|雨后|茉莉|蜜桃乌龙|黑醋栗|蓝莓|覆盆子|柑橘|佛手柑|梨子|樱桃|菠萝|椰子|焦糖|肉桂|杏仁|白茶|抹茶|伯爵茶|鼠尾草|雪松|海风|棉花糖|紫苏梅|百香果|荔枝玫瑰|桂圆|龙眼蜜|青柠|仙草|山茶花|晨露'.split('|'),
-ja:'ミント|白桃|ぶどう|柚子|ライチ|烏龍茶|キンモクセイ|海塩|ベリー|はちみつ|レモン|ココア|バラ|ラベンダー|青りんご|スイカ|マンゴー|バニラ|カモミール|雨上がり|ジャスミン|桃烏龍|カシス|ブルーベリー|ラズベリー|柑橘|ベルガモット|洋梨|さくらんぼ|パイナップル|ココナッツ|キャラメル|シナモン|アーモンド|白茶|抹茶|アールグレイ|セージ|シダー|潮風|マシュマロ|しそ梅|パッションフルーツ|ライチローズ|龍眼|龍眼はちみつ|ライム|仙草ゼリー|椿|朝露'.split('|'),
-en:'Mint|White peach|Grape|Yuzu|Lychee|Oolong|Osmanthus|Sea salt|Berry|Honey|Lemon|Cocoa|Rose|Lavender|Green apple|Watermelon|Mango|Vanilla|Chamomile|After rain|Jasmine|Peach oolong|Blackcurrant|Blueberry|Raspberry|Citrus|Bergamot|Pear|Cherry|Pineapple|Coconut|Caramel|Cinnamon|Almond|White tea|Matcha|Earl Grey|Sage|Cedar|Sea breeze|Marshmallow|Perilla plum|Passion fruit|Lychee rose|Longan|Longan honey|Lime|Grass jelly|Camellia|Morning dew'.split('|'),
-ko:'민트|백도|포도|유자|리치|우롱차|금목서|바다 소금|베리|꿀|레몬|코코아|장미|라벤더|풋사과|수박|망고|바닐라|캐모마일|비 갠 뒤|자스민|복숭아 우롱|블랙커런트|블루베리|라즈베리|시트러스|베르가모트|배|체리|파인애플|코코넛|캐러멜|시나몬|아몬드|백차|말차|얼그레이|세이지|시더|바닷바람|마시멜로|자소 매실|패션프루트|리치 로즈|용안|용안꿀|라임|선초 젤리|동백꽃|아침 이슬'.split('|')
+'zh-CN':'薄荷|白桃|葡萄|柚子|荔枝|乌龙|桂花|海盐|莓果|蜂蜜|柠檬|可可|玫瑰|薰衣草|青苹果|西瓜|芒果|香草|洋甘菊|雨后|茉莉|蜜桃乌龙|黑醋栗|蓝莓|覆盆子|柑橘|佛手柑|梨子|樱桃|菠萝'.split('|'),
+ja:'ミント|白桃|ぶどう|柚子|ライチ|烏龍茶|キンモクセイ|海塩|ベリー|はちみつ|レモン|ココア|バラ|ラベンダー|青りんご|スイカ|マンゴー|バニラ|カモミール|雨上がり|ジャスミン|桃烏龍|カシス|ブルーベリー|ラズベリー|柑橘|ベルガモット|洋梨|さくらんぼ|パイナップル'.split('|'),
+en:'Mint|White peach|Grape|Yuzu|Lychee|Oolong|Osmanthus|Sea salt|Berry|Honey|Lemon|Cocoa|Rose|Lavender|Green apple|Watermelon|Mango|Vanilla|Chamomile|After rain|Jasmine|Peach oolong|Blackcurrant|Blueberry|Raspberry|Citrus|Bergamot|Pear|Cherry|Pineapple'.split('|'),
+ko:'민트|백도|포도|유자|리치|우롱차|금목서|바다 소금|베리|꿀|레몬|코코아|장미|라벤더|풋사과|수박|망고|바닐라|캐모마일|비 갠 뒤|자스민|복숭아 우롱|블랙커런트|블루베리|라즈베리|시트러스|베르가모트|배|체리|파인애플'.split('|')
 };
 var DREAM_LOCALES = {
 'zh-CN':['天使的棉花糖','月光寄来的晚安','星星藏进云朵里','白桃汽水的梦','森林兔的糖霜派','玫瑰色的云朵梦'],
