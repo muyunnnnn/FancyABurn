@@ -1583,4 +1583,92 @@ window.exportPack=async function(button){
   else{const link=document.createElement('a');link.download=filename;link.href=url;document.body.append(link);link.click();link.remove()}
   button.disabled=false;
 };
+</script>
+<script>
+/* final Y2K paper-backed export: same card markup as the smoke-box */
+(function(){
+  function finalRound(ctx,x,y,w,h,r){
+    var q=Math.min(r,w/2,h/2);
+    ctx.beginPath();ctx.moveTo(x+q,y);ctx.lineTo(x+w-q,y);
+    ctx.quadraticCurveTo(x+w,y,x+w,y+q);ctx.lineTo(x+w,y+h-q);
+    ctx.quadraticCurveTo(x+w,y+h,x+w-q,y+h);ctx.lineTo(x+q,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-q);ctx.lineTo(x,y+q);
+    ctx.quadraticCurveTo(x,y,x+q,y);ctx.closePath();
+  }
+  function finalAtmosphere(ctx,w,h){
+    ctx.save();
+    var tint=ctx.createLinearGradient(0,0,w,h);
+    tint.addColorStop(0,'rgba(255,190,233,.16)');
+    tint.addColorStop(.48,'rgba(238,216,255,.08)');
+    tint.addColorStop(1,'rgba(137,226,255,.14)');
+    ctx.globalCompositeOperation='screen';ctx.fillStyle=tint;ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='soft-light';ctx.strokeStyle='rgba(153,92,224,.11)';ctx.lineWidth=2;
+    for(var x=28;x<w;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+    for(var y=28;y<h;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+    ctx.globalCompositeOperation='screen';
+    [[.16,.22,24,'rgba(255,117,212,.34)'],[.83,.28,30,'rgba(86,224,255,.3)'],[.14,.78,20,'rgba(255,234,119,.28)'],[.86,.76,22,'rgba(176,137,255,.3)']].forEach(function(item){
+      var px=item[0],py=item[1],size=item[2],color=item[3],g=ctx.createRadialGradient(w*px,h*py,0,w*px,h*py,size*2.8);
+      g.addColorStop(0,color);g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(w*px,h*py,size*2.8,0,Math.PI*2);ctx.fill();
+    });
+    ctx.restore();
+  }
+  function finalCard(ctx,img,left,top,cw,ch){
+    var pad=26,fx=left-pad,fy=top-pad,fw=cw+pad*2,fh=ch+pad*2;
+    ctx.save();finalRound(ctx,fx,fy,fw,fh,28);ctx.shadowColor='rgba(87,54,121,.25)';
+    ctx.shadowBlur=32;ctx.shadowOffsetY=16;
+    var frame=ctx.createLinearGradient(fx,fy,fx+fw,fy+fh);
+    frame.addColorStop(0,'rgba(255,230,247,.9)');frame.addColorStop(.46,'rgba(241,225,255,.78)');
+    frame.addColorStop(1,'rgba(205,241,255,.84)');ctx.fillStyle=frame;ctx.fill();ctx.restore();
+    ctx.save();finalRound(ctx,left-4,top+2,cw,ch,18);ctx.strokeStyle='rgba(91,229,255,.68)';
+    ctx.lineWidth=5;ctx.stroke();ctx.translate(5,-3);finalRound(ctx,left,top,cw,ch,18);
+    ctx.strokeStyle='rgba(255,105,204,.5)';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+    ctx.save();ctx.shadowColor='rgba(60,48,66,.27)';ctx.shadowBlur=24;ctx.shadowOffsetY=14;
+    ctx.drawImage(img,left,top,cw,ch);ctx.restore();
+    ctx.save();finalRound(ctx,left,top,cw,ch,18);ctx.clip();
+    var gloss=ctx.createLinearGradient(left,top,left+cw*1.18,top+ch);
+    gloss.addColorStop(0,'rgba(255,255,255,0)');gloss.addColorStop(.31,'rgba(255,255,255,.1)');
+    gloss.addColorStop(.42,'rgba(255,255,255,.54)');gloss.addColorStop(.51,'rgba(255,255,255,.08)');
+    gloss.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.globalCompositeOperation='screen';ctx.fillStyle=gloss;ctx.fillRect(left,top,cw,ch);ctx.restore();
+    ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(255,255,255,.45)';
+    [[left+cw*.1,top-14],[left+cw*.9,top+ch+14],[left-14,top+ch*.22],[left+cw+14,top+ch*.76]].forEach(function(p){
+      ctx.fillRect(p[0]-2,p[1]-8,4,16);ctx.fillRect(p[0]-8,p[1]-2,16,4);
+    });ctx.restore();
+  }
+  window.exportPack=async function(button){
+    var card=button&&button.closest('.library-card');if(!card||button.dataset.exporting)return;
+    var title=card.querySelector('h3'),filename='來根小煙-'+(title?title.textContent:'煙盒')+'.png';
+    var oldWidth=card.style.width,oldMax=card.style.maxWidth;button.dataset.exporting='true';
+    card.classList.add('exporting-card');card.style.width='520px';card.style.maxWidth='520px';
+    var url;
+    try{
+      await document.fonts.ready;
+      var data=await modernScreenshot.domToPng(card,{scale:2,style:{transform:'none',margin:'0'}});
+      var img=await new Promise(function(resolve,reject){var i=new Image();i.onload=function(){resolve(i)};i.onerror=reject;i.src=data});
+      var paper=document.createElement('canvas');paper.width=1200;paper.height=1800;
+      var ctx=paper.getContext('2d');ctx.imageSmoothingEnabled=false;
+      var texture=await new Promise(function(resolve,reject){var i=new Image();i.onload=function(){resolve(i)};i.onerror=reject;i.src=PAPER_TEXTURE_DATA});
+      ctx.drawImage(texture,0,0,paper.width,paper.height);finalAtmosphere(ctx,paper.width,paper.height);
+      var maxW=760,maxH=1420,scale=Math.min(maxW/img.width,maxH/img.height);
+      var cw=Math.round(img.width*scale),ch=Math.round(img.height*scale);
+      finalCard(ctx,img,Math.round((paper.width-cw)/2),Math.round((paper.height-ch)/2),cw,ch);
+      url=paper.toDataURL('image/png');window._lastExportUrl=url;
+    }catch(error){console.warn('Final export failed',error);toast(t('圖片產生失敗，請再試一次。'));return}
+    finally{card.classList.remove('exporting-card');card.style.width=oldWidth;card.style.maxWidth=oldMax;delete button.dataset.exporting}
+    if(window.matchMedia('(max-width:760px)').matches||new URLSearchParams(location.search).has('preview')){
+      try{
+        if(navigator.canShare&&navigator.share){
+          var binary=atob(url.split(',')[1]),bytes=Uint8Array.from(binary,function(c){return c.charCodeAt(0)});
+          var file=new File([bytes],filename,{type:'image/png'});
+          if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+        }
+      }catch(error){if(error.name==='AbortError')return}
+      var preview=document.getElementById('export-preview');
+      if(preview){preview.querySelector('img').src=url;preview.showModal()}
+      return;
+    }
+    var link=document.createElement('a');link.download=filename;link.href=url;document.body.appendChild(link);link.click();link.remove();
+  };
+})();
 </script></body></html>
