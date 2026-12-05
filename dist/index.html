@@ -1684,7 +1684,8 @@ window.exportPack=async function(button){
     const paper=document.createElement('canvas');paper.width=1200;paper.height=1800;const ctx=paper.getContext('2d');ctx.imageSmoothingEnabled=false;
     try{const texture=await loadImage(PAPER_TEXTURE_DATA);ctx.drawImage(texture,0,0,paper.width,paper.height)}catch(error){ctx.fillStyle='#f8f3f1';ctx.fillRect(0,0,paper.width,paper.height)}
     ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba(255,205,232,.23)';ctx.fillRect(0,0,paper.width,paper.height);ctx.fillStyle='rgba(186,215,255,.15)';ctx.fillRect(0,paper.height*.54,paper.width,paper.height*.46);ctx.restore();
-    const cardX=220,cardY=360,cardW=760,innerX=cardX+18,innerY=cardY+18,innerW=cardW-36,titleBarH=70;
+    // Narrow portrait card: keep it centered while preserving the compact information grid.
+    const cardX=265,cardY=360,cardW=670,innerX=cardX+18,innerY=cardY+18,innerW=cardW-36,titleBarH=70;
     const smokeY=innerY+titleBarH+16,smokeH=258,infoY=smokeY+smokeH+18,boxH=82,gap=14,patternY=infoY+boxH+gap,patternH=104,lowerY=patternY+patternH+18,lowerH=220,cardH=lowerY+lowerH+20-cardY;
     ctx.save();ctx.shadowColor='rgba(69,49,81,.24)';ctx.shadowBlur=26;ctx.shadowOffsetY=15;drawRounded(ctx,cardX-18,cardY-18,cardW+36,cardH+36,28,'#ecd9f2','#d3b3df',5);ctx.restore();
     ctx.save();roundedExportRect(ctx,cardX-4,cardY+3,cardW,cardH,18);ctx.strokeStyle='#8ee4ee';ctx.lineWidth=5;ctx.stroke();roundedExportRect(ctx,cardX+4,cardY-3,cardW,cardH,18);ctx.strokeStyle='#ef9fca';ctx.lineWidth=4;ctx.stroke();ctx.restore();
