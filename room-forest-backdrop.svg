@@ -34,17 +34,4 @@
   <g fill="#fff3cc"><rect x="183" y="627" width="7" height="7"/><rect x="1015" y="650" width="7" height="7"/></g>
   <g fill="#5c806b"><rect x="177" y="637" width="4" height="19"/><rect x="1009" y="660" width="4" height="18"/></g>
   <g fill="#f8e2c7" stroke="#6c6179" stroke-width="5"><path d="M330 643h22v-12h31v12h14v20h-67z"/></g>
-  <!-- Muted, cigarette-like room haze: broad gray-white layers with stepped edges, kept low contrast so visitors stay clear. -->
-  <g fill="#c9cbd2" opacity=".20" transform="translate(0,-60)">
-    <path d="M0 478h119v-13h78v-12h92v15h65v-21h82v-13h91v14h91v-17h83v15h91v-12h81v16h89v-14h84v20h76v29h-102v14h-101v-12h-93v20h-111v-13h-103v19h-100v-13h-103v17h-94v12H0z"/>
-    <path d="M182 420h46v-16h33v-23h42v14h34v20h-19v15h-62v13h-48v-11h-26z"/>
-    <path d="M536 383h40v-14h31v-20h43v15h34v18h-16v16h-50v12h-51v-13h-31z"/>
-    <path d="M884 435h34v-18h39v-19h48v15h29v21h-17v17h-50v13h-48v-12h-35z"/>
-  </g>
-  <g fill="#f2f1f1" opacity=".22" transform="translate(0,-60)">
-    <path d="M0 500h149v-12h74v-13h82v13h71v-17h84v-12h72v15h102v-13h84v13h75v-15h82v14h102v-12h81v17h82v25h-123v13h-92v-12h-96v17h-102v-11h-97v16h-92v-12h-96v17h-91v-12h-82v13H0z"/>
-    <path d="M289 464h20v-22h14v-19h22v-18h16v17h20v18h-12v19h-18v20h-24v18h-20v-18h12v-17h-18v-18h-12z"/>
-    <path d="M646 423h18v-20h15v-24h19v-17h18v18h17v19h-12v21h-16v20h-24v17h-17v-17h10v-18h-15v-16h-13z"/>
-    <path d="M1001 480h17v-18h14v-20h20v-18h17v17h18v18h-12v20h-16v17h-23v17h-18v-17h10v-15h-15v-16h-12z"/>
-  </g>
 </svg>
