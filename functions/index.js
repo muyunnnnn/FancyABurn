@@ -6,6 +6,10 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 setGlobalOptions({ region: 'asia-southeast1', maxInstances: 2 });
 
+// Only this registered owner device receives online notifications.
+// This is the anonymous Firebase UID created on the owner's phone.
+const notificationOwnerUid = '7wvt4GUAizXKOkbVEUA4BsccAHI2';
+
 // Send only when a presence session changes from not resting to resting.
 // Heartbeat writes are ignored, so one visitor produces one notification.
 exports.notifyRoomJoin = onValueWritten('/presence/{uid}/{session}', async event => {
@@ -13,21 +17,18 @@ exports.notifyRoomJoin = onValueWritten('/presence/{uid}/{session}', async event
   const after = event.data.after.val() || {};
   if (!after.joined || before.joined === true) return null;
 
-  const tokenSnapshot = await admin.database().ref('notificationTokens').once('value');
+  if (event.params.uid === notificationOwnerUid) return null;
+  const tokenSnapshot = await admin.database().ref(`notificationTokens/${notificationOwnerUid}`).once('value');
   const recipients = [];
-  tokenSnapshot.forEach(userSnapshot => {
-    // Do not notify the same device owner about their own join.
-    if (userSnapshot.key === event.params.uid) return;
-    userSnapshot.forEach(tokenSnapshotForDevice => {
-      const token = tokenSnapshotForDevice.val();
-      if (typeof token === 'string' && token.length > 0) {
-        recipients.push({
-          uid: userSnapshot.key,
-          key: tokenSnapshotForDevice.key,
-          token
-        });
-      }
-    });
+  tokenSnapshot.forEach(tokenSnapshotForDevice => {
+    const token = tokenSnapshotForDevice.val();
+    if (typeof token === 'string' && token.length > 0) {
+      recipients.push({
+        uid: notificationOwnerUid,
+        key: tokenSnapshotForDevice.key,
+        token
+      });
+    }
   });
   if (!recipients.length) return null;
 
