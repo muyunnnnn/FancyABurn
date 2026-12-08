@@ -86,6 +86,12 @@ var UI_TRANSLATIONS = {
     "Notification setup is not complete yet. Please try again shortly",
     "알림 설정이 아직 완료되지 않았어요. 잠시 후 다시 시도해 주세요"
   ],
+  "請先將網站加入主畫面，再從圖示開啟": [
+    "请先将网站添加到主屏幕，再从图标打开",
+    "まずホーム画面に追加し、アイコンから開いてください",
+    "Add the site to your Home Screen, then open it from the icon",
+    "먼저 홈 화면에 추가한 뒤 아이콘으로 열어 주세요"
+  ],
   "這一輪完成了。": [
     "这一轮完成了。",
     "完了しました。",

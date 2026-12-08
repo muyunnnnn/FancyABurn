@@ -2,6 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f7dbe3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FANCY A BURN">
+<link rel="apple-touch-icon" href="./app-icon.svg">
 <title>來根小煙｜一場替代儀式</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
@@ -987,7 +993,7 @@ function notificationTokenKey(token){return 'fcm_'+String(token||'').replace(/[^
 async function enableOnlineNotifications(){
   const button=document.getElementById('enable-notifications-button');
   if(button?.dataset.busy==='true')return;
-  if(!notificationLive.supported||!notificationLive.messaging){setNotificationStatus(t('此瀏覽器目前不支援網站通知'));return}
+  if(!notificationLive.supported||!notificationLive.messaging){setNotificationStatus(t('請先將網站加入主畫面，再從圖示開啟'));return}
   if(!('Notification' in window)||!('serviceWorker' in navigator)){setNotificationStatus(t('此裝置目前不支援網站通知'));return}
   if(!notificationLive.db||!notificationLive.uid){setNotificationStatus(t('即時連線尚未完成，請稍候再試'));return}
   if(button)button.dataset.busy='true';
