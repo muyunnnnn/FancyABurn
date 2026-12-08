@@ -38,6 +38,54 @@ var UI_TRANSLATIONS = {
     "Live sync unavailable",
     "동기화할 수 없음"
   ],
+  "🔔 開啟上線通知": [
+    "🔔 开启上线通知",
+    "🔔 オンライン通知をオンにする",
+    "🔔 Enable online notifications",
+    "🔔 온라인 알림 켜기"
+  ],
+  "已開啟上線通知": [
+    "已开启上线通知",
+    "オンライン通知オン",
+    "Online notifications enabled",
+    "온라인 알림이 켜졌어요"
+  ],
+  "此裝置已準備接收通知": [
+    "此设备已准备接收通知",
+    "この端末で通知を受け取れます",
+    "This device is ready for notifications",
+    "이 기기에서 알림을 받을 준비가 됐어요"
+  ],
+  "此瀏覽器目前不支援網站通知": [
+    "此浏览器目前不支持网站通知",
+    "このブラウザはサイト通知に対応していません",
+    "This browser does not support web notifications",
+    "이 브라우저는 웹 알림을 지원하지 않아요"
+  ],
+  "此裝置目前不支援網站通知": [
+    "此设备目前不支持网站通知",
+    "この端末はサイト通知に対応していません",
+    "This device does not support web notifications",
+    "이 기기는 웹 알림을 지원하지 않아요"
+  ],
+  "即時連線尚未完成，請稍候再試": [
+    "实时连接尚未完成，请稍后再试",
+    "リアルタイム接続がまだ完了していません。少し待ってから再試行してください",
+    "Live connection is not ready yet. Please try again shortly",
+    "실시간 연결이 아직 준비되지 않았어요. 잠시 후 다시 시도해 주세요"
+  ],
+  "你尚未允許通知": [
+    "你尚未允许通知",
+    "通知の許可が必要です",
+    "Notifications are not allowed yet",
+    "알림 권한이 아직 허용되지 않았어요"
+  ],
+  "通知設定尚未完成，請稍後再試": [
+    "通知设置尚未完成，请稍后再试",
+    "通知の設定が完了していません。少し待ってから再試行してください",
+    "Notification setup is not complete yet. Please try again shortly",
+    "알림 설정이 아직 완료되지 않았어요. 잠시 후 다시 시도해 주세요"
+  ],
   "這一輪完成了。": [
     "这一轮完成了。",
     "完了しました。",
